@@ -36,7 +36,7 @@ Run `python -m http.server -d docs/viewer` and open http://localhost:8000.
 ## Build it
 
 1. **Order parts:** [docs/bom.md](docs/bom.md) (~$110-140, all common stock).
-2. **Print:** [docs/printing.md](docs/printing.md) (~1 kg PLA, ~40 h, AMS colour plan).
+2. **Print:** [docs/print-queue.md](docs/print-queue.md) (plate-by-plate order, ~1 kg PLA, ~43 h) and [docs/printing.md](docs/printing.md) (per-part settings, AMS colour plan).
 3. **Wire:** [docs/wiring.md](docs/wiring.md).
 4. **Assemble:** [docs/assembly.md](docs/assembly.md) (~3 h).
 5. **Flash:** [firmware/README.md](firmware/README.md) and copy `audio/sd/` to a microSD.
@@ -48,12 +48,12 @@ Fill it with **32 mm vending capsules** (put candy or a tiny figure inside) or
 
 ```
 cad/            parametric model (params.py, model.py), exporter, renderer, tests
-stl/  3mf/      ready-to-print parts (3mf = multicolour wall panels)
+stl/  3mf/      ready-to-print parts (3mf = multicolour wall panels, 3mf/plates = A1 plates)
 firmware/       Arduino Nano sketch + host unit tests
 audio/          sound generator + ready-made microSD contents
 docs/           architecture, BOM, printing, wiring, assembly, build log, blog draft
 images/         renders (generated) and build photos (yours)
-tools/          wiring-diagram generator
+tools/          wiring-diagram, web-viewer and print-plate generators
 ```
 
 ## Customise

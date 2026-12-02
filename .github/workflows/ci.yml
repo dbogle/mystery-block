@@ -21,6 +21,8 @@ jobs:
         run: python cad/build.py --no-render
       - name: Design tests (fit, interference, ball path, capacity)
         run: pytest cad -v
+      - name: Print plates fit the A1 bed
+        run: python tools/make_plates.py --check
 
   firmware:
     name: Firmware compile + unit tests (${{ matrix.board }})
