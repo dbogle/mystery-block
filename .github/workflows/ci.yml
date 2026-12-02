@@ -23,8 +23,18 @@ jobs:
         run: pytest cad -v
 
   firmware:
-    name: Firmware compile + unit tests
+    name: Firmware compile + unit tests (${{ matrix.board }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - board: Nano R4
+            core: arduino:renesas_uno
+            fqbn: arduino:renesas_uno:nanor4
+          - board: Nano (ATmega328P)
+            core: arduino:avr
+            fqbn: arduino:avr:nano
     steps:
       - uses: actions/checkout@v4
       - name: Hit detector + lift unit tests (host)
@@ -38,10 +48,10 @@ jobs:
       - name: Install core + libraries
         run: |
           arduino-cli core update-index
-          arduino-cli core install arduino:avr
+          arduino-cli core install ${{ matrix.core }}
           arduino-cli lib install "DFRobotDFPlayerMini" "Adafruit NeoPixel"
-      - name: Compile for Arduino Nano
-        run: arduino-cli compile --fqbn arduino:avr:nano --warnings default firmware/mystery_block
+      - name: Compile for ${{ matrix.board }}
+        run: arduino-cli compile --fqbn ${{ matrix.fqbn }} --warnings default firmware/mystery_block
 
   audio:
     name: Sound generator runs
