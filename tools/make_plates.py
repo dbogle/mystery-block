@@ -67,7 +67,8 @@ class Plate:
 PLATES = [
     Plate("01_lift", "Lift test: car, housing, tube", "4",
           [Part("car", hours=2), Part("housing", hours=2), Part("tube", hours=2)],
-          "Upright as exported, no supports. **5 mm brim** (tall tube). Slow outer "
+          "Upright as exported, **no supports** (if Bambu Studio says the car has "
+          "floating regions you have an old file: re-download this one). **5 mm brim** (tall tube). Slow outer "
           "wall for a smooth bore. Tube in grey is fine for the bench test.",
           "First. Lift bench test"),
     Plate("02_chassis", "Chassis + sleeves + LED collar", "4",

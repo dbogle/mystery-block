@@ -28,7 +28,7 @@ layers, 3 walls, 15 % gyroid infill, **no supports**.
 
 ### Plate notes
 
-1. **Lift test: car, housing, tube.** Upright as exported, no supports. **5 mm brim** (tall tube). Slow outer wall for a smooth bore. Tube in grey is fine for the bench test.
+1. **Lift test: car, housing, tube.** Upright as exported, **no supports** (if Bambu Studio says the car has floating regions you have an old file: re-download this one). **5 mm brim** (tall tube). Slow outer wall for a smooth bore. Tube in grey is fine for the bench test.
 2. **Chassis + sleeves + LED collar.** As exported, no supports. Chassis **20 % infill** (heat-set inserts). Sleeves: set 100 % infill on those 4 objects.
 3. **Hopper.** As exported, no supports. **10 % infill**, 4 top layers on the funnel.
 4. **Hit panel.** Textured PEI, face down as exported. **4 walls** for stiffness.

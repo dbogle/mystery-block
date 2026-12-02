@@ -70,8 +70,8 @@ Follow [wiring.md](wiring.md). Placement:
    and the idler (inside), nyloc nut outside. Leave it loose for now.
 4. **Car**: glue a magnet into the pocket on the right face of the belt clamp
    (polarity doesn't matter). Drop the car into the tube socket from above, arm
-   toward the front: it goes down through the hole in the deck until the arm's
-   gusset rests in its slot.
+   toward the front: it goes down through the hole in the deck until the web
+   under the arm rests in its slot.
 5. **Housing**: lower it straight down over the car's arm and the pulley (the
    notch in its right wall clears the pulley hub, the gap at the top lets the
    belt clamp through), and fix it with two **M3×8** from under the deck.

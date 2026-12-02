@@ -48,7 +48,7 @@ Defaults: PLA, 0.20 mm layers, 3 walls, 15 % gyroid infill, no supports.
 | `chassis` | 1 | as exported. 20 % infill (inserts go in here). No supports | 4 | 6.5 h |
 | `hopper` | 1 | as exported. **10 %** infill is plenty, 4 top layers on the funnel | 4 | 8 h |
 | `tube` | 1 | upright, **brim 5 mm**, 3 walls. Slow outer wall for a smooth bore | 4 or translucent | 2 h |
-| `car` | 1 | upright, dish on top (as exported). 3 walls, 15 % infill. The arm's gusset is 45°, no supports | 4 | 2 h |
+| `car` | 1 | upright, dish on top (as exported). 3 walls, 15 % infill. The web under the arm and belt clamp slopes up from the car wall (52° overhang), no supports | 4 | 2 h |
 | `housing` | 1 | upright (as exported), 3 walls | 4 | 2 h |
 | `sleeve` | 4 | upright, 100 % (they are tiny) | 4 | 20 min |
 | `led_collar` | 1 | disc down | 4 | 40 min |
