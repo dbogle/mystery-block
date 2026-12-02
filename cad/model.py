@@ -198,24 +198,45 @@ def make_car():
     c = c - cyl(rc, bot - 1, roof - rc)
     c = c - Pos(0, 0, roof - rc - 0.01) * Cone(
         rc, 0.01, rc, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    # arm out of the front slot to the belt, with a 45 deg gusset underneath
+    # arm out of the front slot to the belt
     za = ARM_MIN
     y_in = -r + 1.5
     y_out = STRAND_Y + 2.0
     arm = box(-ARM_W / 2, ARM_W / 2, y_out, y_in, za - 3.0, za + 3.0)
-    L = y_in - y_out
-    gus = Plane.YZ * Polygon((y_in, za - 2.9), (y_out + 2.0, za - 2.9),
-                             (y_in, za - 2.9 - (L - 2.0)), align=None)
-    arm = arm + extrude(gus, ARM_W / 2, both=True)
+    # Web under the arm AND the belt clamp, so the car prints upright with no
+    # supports. Nothing can hang below the clamp (the motor pulley is there
+    # when the car is down), so the web grows out from the car wall: its
+    # underside is one straight line, CLAMP_WEB_ANGLE above horizontal, that
+    # reaches the clamp bottom at y = CLAMP_WEB_Y. The clamp's outer bottom
+    # edge (beyond that) gets a 45 deg chamfer. With the car down the web's
+    # lowest point stays above the floor of the deck slot, which is what the
+    # car rests on before the belt is fitted.
+    zb = za - CLAMP_H / 2
+    zl = zb - (y_in - CLAMP_WEB_Y) * tan(radians(CLAMP_WEB_ANGLE))   # at the car wall
+    web = Plane.YZ * Polygon((CLAMP_WEB_Y, zb), (y_in, zl), (y_in, za), (CLAMP_WEB_Y, za),
+                             align=None)
+    arm = arm + extrude(web, ARM_W / 2, both=True)
+    # under the clamp the web is as wide as the clamp; in plan it narrows
+    # back to the arm width at 45 deg so its side wings build up gradually
+    y_cl = STRAND_Y + 2.5                                # clamp inner face
+    wing = Plane.XY * Polygon((-5.5, CLAMP_WEB_Y), (5.5, CLAMP_WEB_Y), (5.5, y_cl),
+                              (ARM_W / 2, y_cl + 5.5 - ARM_W / 2),
+                              (-ARM_W / 2, y_cl + 5.5 - ARM_W / 2), (-5.5, y_cl), align=None)
+    wing = Pos(0, 0, zl - 1) * extrude(wing, zb - zl + 2)
+    arm = arm + (wing & extrude(web, 6.0, both=True))
     # belt clamp: both belt ends go into the 1.8 mm slot (one from above, one
     # from below) and are pinched by an M3 screw through the clamp
     cl = box(-5.5, 5.5, STRAND_Y - 3.5, STRAND_Y + 2.5, za - CLAMP_H / 2, za + CLAMP_H / 2)
+    cl = cl + arm   # one body, so the slot is also cut through the web below
+    chamfer = Plane.YZ * Polygon((CLAMP_WEB_Y, zb), (STRAND_Y - 10, zb + CLAMP_WEB_Y - STRAND_Y + 10),
+                                 (STRAND_Y - 10, zb - 20), (CLAMP_WEB_Y, zb - 20), align=None)
+    cl = cl - extrude(chamfer, 10, both=True)
     cl = cl - box(-BELT_W / 2 - 0.3, BELT_W / 2 + 0.3, STRAND_Y - 0.9, STRAND_Y + 0.9,
-                  za - CLAMP_H, za + CLAMP_H)
+                  zl - 1, za + CLAMP_H)
     cl = cl - Pos(0, STRAND_Y + 1.6, za) * Rot(0, 90, 0) * Cylinder(1.4, 12)  # pinch screw
     # magnet for the top/bottom lift sensors, in the +X face
     cl = cl - Pos(5.5 - MAGNET_H / 2 + 0.01, STRAND_Y - 2.2, za) * Rot(0, 90, 0) * Cylinder(MAGNET_D / 2, MAGNET_H)
-    return c + arm + cl
+    return c + cl
 
 
 def place_car(lift, shape=None):
@@ -314,7 +335,7 @@ def make_chassis():
     deck = deck + (cyl(R_OUT + 3.0, DECK_TOP - 0.01, DECK_TOP + 4.0)
                    - cyl(R_OUT + 0.25, DECK_TOP, DECK_TOP + 5))
     deck = deck - cyl(CAR_R + 0.8, DECK_BOT - 1, DECK_TOP + 1)
-    # slot for the car arm's gusset, open toward the housing
+    # slot for the car arm's web, open toward the housing
     deck = deck - box(-ARM_W / 2 - 0.6, ARM_W / 2 + 0.6, STRAND_Y, 0, DECK_BOT + 1.0, DECK_TOP + 5)
     # pocket for the motor pulley (flanges dip below the deck top)
     deck = deck - box(-HOUSING_HX + 1.6, HOUSING_HX - 1.0, BELT_Y - PULLEY_FLANGE_R - 1,

@@ -23,6 +23,8 @@ jobs:
         run: pytest cad -v
       - name: Print plates fit the A1 bed
         run: python tools/make_plates.py --check
+      - name: No floating regions (prints without supports)
+        run: python tools/check_islands.py
 
   firmware:
     name: Firmware compile + unit tests (${{ matrix.board }})
