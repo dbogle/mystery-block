@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 #pragma once
 
-// ---- Pins (Arduino Nano) ---------------------------------------------------
+// ---- Pins (Arduino Nano R4 or classic Nano: same pinout) ---------------------------------------------------
 #define PIN_HALL        A0   // SS49E linear Hall sensor output
 #define PIN_DF_RX       10   // Nano RX  <- DFPlayer TX
 #define PIN_DF_TX       11   // Nano TX  -> 1k resistor -> DFPlayer RX

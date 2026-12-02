@@ -1,14 +1,21 @@
 # Firmware
 
-Arduino sketch for an **Arduino Nano** (ATmega328P). It senses the hit, runs
-the lift motor, and plays the sound and light show.
+Arduino sketch for an **Arduino Nano R4** (Renesas RA4M1, 5 V). The classic
+**Arduino Nano** (ATmega328P) and its clones work too: same pins, same wiring,
+and CI compiles the sketch for both. It senses the hit, runs the lift motor, and
+plays the sound and light show.
 
 ## Build & flash
 
 **Arduino IDE:** open `mystery_block/mystery_block.ino`, install the libraries
-**DFRobotDFPlayerMini** and **Adafruit NeoPixel** (Library Manager), board
-*Arduino Nano*, processor *ATmega328P* (cheap clones often need
-*ATmega328P (Old Bootloader)*), upload.
+**DFRobotDFPlayerMini** and **Adafruit NeoPixel** (Library Manager), then pick
+the board and upload:
+
+* **Nano R4:** install *Arduino UNO R4 Boards* in the Boards Manager (it
+  includes the Nano R4), board *Arduino Nano R4*. Plugs in over USB-C, no
+  driver needed.
+* **Classic Nano / clone:** board *Arduino Nano*, processor *ATmega328P*
+  (cheap clones often need *ATmega328P (Old Bootloader)*).
 
 Clone Nanos use a **CH340** USB chip instead of the official FTDI/16U2. Recent
 macOS and Windows include the driver; if no serial port shows up, install the
@@ -17,8 +24,15 @@ WCH CH340 driver and replug.
 **arduino-cli:**
 
 ```bash
-arduino-cli core install arduino:avr
 arduino-cli lib install "DFRobotDFPlayerMini" "Adafruit NeoPixel"
+
+# Nano R4
+arduino-cli core install arduino:renesas_uno
+arduino-cli compile --fqbn arduino:renesas_uno:nanor4 firmware/mystery_block
+arduino-cli upload  --fqbn arduino:renesas_uno:nanor4 -p /dev/cu.usbmodemXXXX firmware/mystery_block
+
+# classic Nano / clone
+arduino-cli core install arduino:avr
 arduino-cli compile --fqbn arduino:avr:nano firmware/mystery_block
 arduino-cli upload  --fqbn arduino:avr:nano:cpu=atmega328old -p /dev/ttyUSB0 firmware/mystery_block
 ```

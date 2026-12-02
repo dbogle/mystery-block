@@ -15,7 +15,7 @@ softly) the block is hit.
 
 | Qty | Part | Spec that matters | Approx. | Link |
 |---:|---|---|---:|---|
-| 1 | Arduino Nano (ATmega328P) | 5 V, USB-C or Mini-USB clone is fine. 3-pack is cheap insurance | $15 / 3 | [search](https://www.amazon.com/s?k=arduino+nano+atmega328p+usb-c) |
+| 1 | Arduino Nano R4 | Genuine **Arduino Nano R4** (ABX00142, or ABX00143 with headers), 5 V, USB-C. A classic Nano (ATmega328P) or clone also works with the same wiring | $13 | [search](https://www.amazon.com/s?k=arduino+nano+r4) |
 | 1 | DFPlayer Mini MP3 module | DFRobot DFR0299 or clone (YX5200/MH2024K chip) | $8 / 2-5 | [search](https://www.amazon.com/s?k=dfplayer+mini+mp3+module) |
 | 1 | microSD card | 1-32 GB, FAT32 | $5 | any |
 | 1 | Speaker | **40 mm round, 4-8 Ω, 3 W**, ≤ 6 mm deep | $8 / 2-4 | [search](https://www.amazon.com/s?k=40mm+speaker+4+ohm+3w) |
