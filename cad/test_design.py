@@ -219,3 +219,13 @@ def test_floor_slope_rolls_everywhere():
             h1 = m.floor_height(x, y)
             h2 = m.floor_height(x * 0.99, R_OUT + (y - R_OUT) * 0.99)
             assert h1 > h2
+
+
+def test_car_web_rests_in_the_deck_slot():
+    """The sloped web under the car arm (what lets the car print without
+    supports) must stay above the deck slot floor with the car down, so the
+    car rests in its slot before the belt is fitted."""
+    y_wall = -(CAR_R + 0.8)                     # where the deck slot meets the car hole
+    z_web = ARM_MIN - CLAMP_H / 2 - (y_wall - CLAMP_WEB_Y) * tan(radians(CLAMP_WEB_ANGLE))
+    assert z_web > DECK_BOT + 1.0 + 1.0
+    assert CLAMP_WEB_ANGLE >= 35.0              # steeper overhangs sag on PLA
