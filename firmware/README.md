@@ -10,6 +10,10 @@ the lift motor, and plays the sound and light show.
 *Arduino Nano*, processor *ATmega328P* (cheap clones often need
 *ATmega328P (Old Bootloader)*), upload.
 
+Clone Nanos use a **CH340** USB chip instead of the official FTDI/16U2. Recent
+macOS and Windows include the driver; if no serial port shows up, install the
+WCH CH340 driver and replug.
+
 **arduino-cli:**
 
 ```bash
