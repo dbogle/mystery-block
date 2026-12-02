@@ -3,6 +3,10 @@
 All files are in [`/stl`](../stl) and [`/3mf`](../3mf). STLs come out already in
 the right orientation. Total ~1 kg of PLA and roughly 40-45 h of printer time.
 
+**Just want to know what to print next?** Use the [print queue](print-queue.md):
+ready-made plates in [`/3mf/plates`](../3mf/plates), in bench-test-first order,
+with grams and time per plate.
+
 ## AMS colour plan
 
 | AMS slot | Colour | Used by |
