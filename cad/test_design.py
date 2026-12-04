@@ -229,3 +229,38 @@ def test_car_web_rests_in_the_deck_slot():
     z_web = ARM_MIN - CLAMP_H / 2 - (y_wall - CLAMP_WEB_Y) * tan(radians(CLAMP_WEB_ANGLE))
     assert z_web > DECK_BOT + 1.0 + 1.0
     assert CLAMP_WEB_ANGLE >= 35.0              # steeper overhangs sag on PLA
+
+
+# --------------------------------------------------------------------------
+# lift hardware: the bought screws and belt fit the printed parts
+# --------------------------------------------------------------------------
+def test_housing_screws_reach_the_housing_foot():
+    """M3 from under the deck: through the 10 mm deck and into the foot tab."""
+    tip = DECK_BOT + HOUSING_SCREW_L
+    assert tip - DECK_TOP >= 2.5, "screw too short to bite in the housing foot"
+    assert tip - (DECK_TOP + 4.0) <= 2.5, "screw sticks far out of the foot"
+
+
+def test_pinch_screw_misses_the_magnet_and_crosses_the_belt():
+    """Pinch screw goes in from the left (-X) face of the clamp."""
+    za = ARM_MIN
+    x0 = -5.5
+    x1 = x0 + PINCH_SCREW_L
+    screw = Pos((x0 + x1) / 2, STRAND_Y + 1.6, za) * m.Rot(0, 90, 0) * m.Cylinder(1.5, PINCH_SCREW_L)
+    magnet = Pos(5.5 - MAGNET_H / 2, STRAND_Y - 2.2, za) * m.Rot(0, 90, 0) * m.Cylinder(3.0, MAGNET_H)
+    assert overlap(screw, magnet) < TOL
+    assert x1 >= BELT_W / 2 * 0.6, "screw doesn't reach across most of the belt"
+
+
+def test_idler_axle_length():
+    need = 2 * HOUSING_HX + NYLOC_H
+    assert need <= IDLER_SCREW_L <= need + 4
+
+
+def test_belt_length_leaves_a_little_slack():
+    """The idler axle has no tensioning travel (the slot is screw sized), so
+    the belt is cut to length: its ends butt in the middle of the clamp."""
+    axle_z = IDLER_Z - 0.5                        # centre of the axle hole
+    loop = 2 * (axle_z - MOTOR_Z) + pi * PULLEY_PD
+    slack = BELT_TEETH * 2.0 - loop
+    assert 0.5 <= slack <= 3.0, f"belt slack {slack:.1f} mm"
