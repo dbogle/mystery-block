@@ -39,11 +39,11 @@ softly) the block is hit.
 | 16 | Heat-set inserts | **M3**, short (≈ 4-5.7 mm long, ≈ 4.5 mm OD). Holes are 4.0 mm | $10 / kit | [search](https://www.amazon.com/s?k=m3+heat+set+inserts+kit) |
 | 4 | Heat-set inserts | **M4** (≈ 5.6-6 mm OD, ≤ 8 mm long). Holes are 5.6 mm | (same kit) | ↑ get a kit with M3 + M4 |
 | 16 | Screws | **M3 × 8 button head** (ISO 7380) | $8 / kit | [search](https://www.amazon.com/s?k=m3+button+head+screw+assortment) |
-| 2 | Screws | **M3 × 8** (same as above): belt housing to deck, from underneath | (same kit) | ↑ so 18 in total |
-| 1 | Screw | **M3 × 25** socket head (idler axle) | (same kit) | ↑ get a kit with 8-30 mm lengths |
-| 1 | Screw | **M3 × 12** (belt clamp pinch screw, self-taps into the clamp) | (same kit) | ↑ |
+| 1 | Screw | **M3 × 8** (same as above): belt clamp pinch screw, self-taps in **from the left**. Longer hits the magnet | (same kit) | ↑ so 17 in total |
+| 2 | Screws | **M3 × 14** (12-16 work): belt housing to deck, from underneath through the 10 mm deck | (same kit) | ↑ get a kit with 8-30 mm lengths |
+| 1 | Screw | **M3 × 25** socket head (idler axle) | (same kit) | ↑ |
 | 1 | Nut | **M3 nyloc** (idler axle) | (same kit) | ↑ |
-| 1 | Timing belt | **GT2, 6 mm wide, open** (cut to length, ≈ 26 cm used). Usually sold as 5 m rolls | $8 | [search](https://www.amazon.com/s?k=gt2+timing+belt+6mm+open) |
+| 1 | Timing belt | **GT2, 6 mm wide, open** (cut to **123 teeth = 246 mm**). Usually sold as 5 m rolls | $8 | [search](https://www.amazon.com/s?k=gt2+timing+belt+6mm+open) |
 | 1 | Pulley | **GT2 20 tooth, 3 mm bore, 6 mm belt**, with set screws (fits the N20 D-shaft) | $8 / 5 | [search](https://www.amazon.com/s?k=gt2+20+tooth+pulley+3mm+bore) |
 | 1 | Idler | **GT2 20 tooth toothless idler, 3 mm bore, 6 mm belt** (flanged, with bearings) | $8 / 5 | [search](https://www.amazon.com/s?k=gt2+toothless+idler+3mm+bore) |
 | 2 | Zip ties | small, ≤ 3.5 mm wide (holds the motor in its cradle) | – | any |
@@ -78,7 +78,7 @@ About **1 kg** total. Two 1 kg spools of yellow is the safe buy.
 
 ## 5. Tools
 
-Soldering iron (also used to set heat-set inserts), hex keys 2 / 2.5 mm, CA glue
+Soldering iron (also used to set heat-set inserts), hex keys 1.5 / 2 / 2.5 mm, CA glue
 (for magnets), hot glue gun, wire strippers.
 
 ## Cost

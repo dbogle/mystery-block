@@ -56,38 +56,32 @@ Follow [wiring.md](wiring.md). Placement:
 
 ## 4. Lift
 
+**Step-by-step pictures and an animation: [assembly-lift.md](assembly-lift.md).**
+It is written for the bench test (chassis on blocks, no walls), which is the
+best time to build it anyway.
+
 ![Lift down](../images/renders/lift_down.png)
 
-1. **Motor**: solder the 100 nF capacitor across its tabs and its two wires.
-   Push the **GT2 pulley** onto the D-shaft (flat under a set screw) so the
-   pulley sits centred on the slot in the deck in front of the tube socket.
-   Lay the motor in the cradle, shaft toward the tube, and strap it with two
-   zip ties through the slots.
-2. **Lift sensors**: glue two SS49E sensors in the two seats on the right (+X) outside wall of the
-   housing, branded face against the wall. The lower one is **bottom**, the
-   upper one is **top**.
-3. **Idler**: put the **M3×25** through the slot near the top of the housing
-   and the idler (inside), nyloc nut outside. Leave it loose for now.
-4. **Car**: glue a magnet into the pocket on the right face of the belt clamp
-   (polarity doesn't matter). Drop the car into the tube socket from above, arm
-   toward the front: it goes down through the hole in the deck until the web
-   under the arm rests in its slot.
-5. **Housing**: lower it straight down over the car's arm and the pulley (the
-   notch in its right wall clears the pulley hub, the gap at the top lets the
-   belt clamp through), and fix it with two **M3×8** from under the deck.
-6. **Tube**: slide it down over the car, slot to the front so the arm runs in
-   it, window to the back, into the socket.
-7. **Belt**: lift the car by hand to about half height. Run the belt from the
-   clamp down around the pulley, up around the idler and back down to the
-   clamp. Push both ends into the clamp's slot (one from above, one from below)
-   and tighten the **M3×12** pinch screw. Pull the idler axle up in its slot
-   until the belt is firm but not twanging, then tighten the nut.
-8. Turn the pulley by hand: the car should run smoothly from the bottom (dish
-   just below the window sill) to the top without touching the tube.
-9. Bench test now, before the walls go on (see [wiring](wiring.md)): power up
-   (the car drives down to the bottom), then send `f` in the Serial Monitor.
-   The car rises, waits 8 s and comes back down. LEDs blinking red right after
-   power-up = wrong direction: swap the motor wires or set `MOTOR_REVERSE 1`.
+Short version, in this order (the order matters):
+
+1. Pulley on the motor shaft (hub toward the motor, set screw on the flat);
+   motor in the cradle, pulley teeth lined up with the deck slot, 2 zip ties.
+2. On the table: magnet in the right face of the car's belt clamp; the two
+   SS49E in the housing's right-wall pockets, legs up (lower = bottom, upper = top).
+3. Car down into the deck hole, arm to the front; tube over it, slot front,
+   window back.
+4. Belt cut to **123 teeth**: one end up into the clamp slot from below, the
+   other down from above, ends touching; **M3×8** pinch screw from the
+   **left**. (A longer screw hits the magnet; the screw can't be reached once
+   the housing is on.)
+5. Housing down over the belt loop and arm, two **M3×14** from under the deck.
+6. Idler into the top of the loop through the housing's open top, **M3×25**
+   from the left, nyloc on the right, snug.
+7. Bench test (see [wiring](wiring.md)): power up (the car drives down to the
+   bottom), then send `f` in the Serial Monitor (115200). The car rises, waits
+   8 s and comes back down. LEDs blinking red right after power-up = wrong
+   direction: swap the motor wires or set `MOTOR_REVERSE 1`. Don't turn the
+   pulley by hand: the gearbox barely back-drives.
 
 > 📷 `04-lift.jpg` · 🎥 `05-lift-test.mp4`
 

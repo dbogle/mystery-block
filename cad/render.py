@@ -30,16 +30,25 @@ def _camera(elev, azim):
     return right, up, fwd
 
 
+def tris(shape, tol=0.4):
+    """Tessellate once; pass the array to render() as an item to reuse it."""
+    return _tris(shape, tol)
+
+
 def render(items, path, elev=22, azim=-60, title=None, tol=0.4, px=1000,
-           ss=2, margin=0.06):
-    """items: list of (shape, (r,g,b)) in world coordinates."""
+           ss=2, margin=0.06, bounds=None, arrows=(), labels=(), caption=None):
+    """items: list of (shape or (n,3,3) triangle array, (r,g,b)) in world
+    coordinates. bounds: world points to frame on instead of the items, so
+    a series of images keeps the same camera. arrows: [(p0, p1)] world
+    points, drawn p0 -> p1. labels: [(world point, text)]. caption: text
+    lines under the picture."""
     right, up, fwd = _camera(elev, azim)
     light = -fwd * 0.6 + up * 0.5 - right * 0.4
     light /= np.linalg.norm(light)
 
     tris, cols, ids = [], [], []
     for k, (shape, rgb) in enumerate(items):
-        t = _tris(shape, tol)
+        t = shape if isinstance(shape, np.ndarray) else _tris(shape, tol)
         if not len(t):
             continue
         tris.append(t)
@@ -60,8 +69,13 @@ def render(items, path, elev=22, azim=-60, title=None, tol=0.4, px=1000,
     P = T.reshape(-1, 3)
     sx, sy, sz = P @ right, P @ up, P @ fwd
     W = px * ss
-    lo = np.array([sx.min(), sy.min()])
-    hi = np.array([sx.max(), sy.max()])
+    if bounds is not None:
+        B = np.asarray(bounds, float)
+        lo = np.array([(B @ right).min(), (B @ up).min()])
+        hi = np.array([(B @ right).max(), (B @ up).max()])
+    else:
+        lo = np.array([sx.min(), sy.min()])
+        hi = np.array([sx.max(), sy.max()])
     span = (hi - lo).max() * (1 + 2 * margin)
     ctr = (lo + hi) / 2
     X = ((sx - ctr[0]) / span + 0.5) * W
@@ -110,11 +124,48 @@ def render(items, path, elev=22, azim=-60, title=None, tol=0.4, px=1000,
     img[edge] = img[edge] * 0.25
 
     im = Image.fromarray((img * 255).astype(np.uint8)).resize((px, px), Image.LANCZOS)
-    if title:
-        dr = ImageDraw.Draw(im)
+
+    def to_px(p):
+        p = np.asarray(p, float)
+        return (((p @ right - ctr[0]) / span + 0.5) * px,
+                (0.5 - (p @ up - ctr[1]) / span) * px)
+
+    def font(size):
         try:
-            font = ImageFont.truetype("DejaVuSans.ttf", 26)
+            return ImageFont.truetype("DejaVuSans.ttf", size)
         except OSError:
-            font = ImageFont.load_default()
-        dr.text((24, 18), title, fill=(40, 40, 40), font=font)
-    im.save(path)
+            return ImageFont.load_default()
+
+    k = px / 1000
+    dr = ImageDraw.Draw(im)
+    red = (215, 30, 30)
+    for p0, p1 in arrows:
+        (x0, y0), (x1, y1) = to_px(p0), to_px(p1)
+        L = max(np.hypot(x1 - x0, y1 - y0), 1e-6)
+        ux, uy = (x1 - x0) / L, (y1 - y0) / L
+        h = 22 * k
+        dr.line((x0, y0, x1 - ux * h * 0.8, y1 - uy * h * 0.8), fill=red, width=max(2, int(6 * k)))
+        dr.polygon([(x1, y1), (x1 - ux * h - uy * h * 0.5, y1 - uy * h + ux * h * 0.5),
+                    (x1 - ux * h + uy * h * 0.5, y1 - uy * h - ux * h * 0.5)], fill=red)
+    f = font(int(24 * k))
+    for p, text in labels:
+        x, y = to_px(p)
+        bb = dr.textbbox((x, y), text, font=f, anchor="mm")
+        dr.rectangle((bb[0] - 6 * k, bb[1] - 4 * k, bb[2] + 6 * k, bb[3] + 4 * k),
+                     fill=(255, 255, 255), outline=(60, 60, 60), width=max(1, int(2 * k)))
+        dr.text((x, y), text, fill=(20, 20, 20), font=f, anchor="mm")
+    if title:
+        dr.text((24 * k, 18 * k), title, fill=(40, 40, 40), font=font(int(30 * k)))
+    if caption:
+        lines = caption if isinstance(caption, (list, tuple)) else [caption]
+        fc = font(int(24 * k))
+        lh = int(34 * k)
+        out = Image.new("RGB", (px, px + lh * len(lines) + int(24 * k)), (255, 255, 255))
+        out.paste(im, (0, 0))
+        d2 = ImageDraw.Draw(out)
+        for i, line in enumerate(lines):
+            d2.text((24 * k, px + int(8 * k) + i * lh), line, fill=(30, 30, 30), font=fc)
+        im = out
+    if path:
+        im.save(path)
+    return im

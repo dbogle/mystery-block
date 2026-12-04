@@ -97,6 +97,13 @@ MOTOR_W, MOTOR_H = 12.0, 10.0   # N20 gearbox cross-section (along Y, Z)
 MOTOR_L = 34.0                  # gearbox + motor length (along +X)
 MOTOR_X0 = 10.0                 # gearbox face (the pulley hub is in front of it)
 HOLD_S = 8.0                    # seconds the capsule waits on top
+# Lift hardware (bought). Checked by test_design.py against the printed parts.
+HOUSING_SCREW_L = 14.0  # M3 from under the deck into the housing foot (12-16 work)
+PINCH_SCREW_L = 8.0     # M3 belt pinch screw, from the LEFT (-X); longer hits the magnet
+IDLER_SCREW_L = 25.0    # M3 idler axle, head left, nyloc right
+BUTTON_HEAD_H = 1.65    # ISO 7380 M3
+NYLOC_H = 4.0
+BELT_TEETH = 123        # cut the open GT2 belt to this many teeth (2 mm pitch)
 
 # --- Structure --------------------------------------------------------------
 LID_IN = S - T                 # 154: underside of lid
