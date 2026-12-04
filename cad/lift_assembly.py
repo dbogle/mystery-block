@@ -379,11 +379,8 @@ def gif(steps, px=560):
         frames.append(render(items, None, elev=elev, azim=azim, title="Bench test: up and down",
                              px=px, ss=1, margin=0.04, bounds=B))
     pal = [fr.convert("P", palette=Image.ADAPTIVE, colors=128) for fr in frames]
-    durations = []
-    for i in range(len(pal)):
-        durations.append(110)
     pal[0].save(OUT / "lift_assembly.gif", save_all=True, append_images=pal[1:],
-                duration=durations, loop=0, optimize=True)
+                duration=110, loop=0, optimize=True)
     print(f"  {OUT.relative_to(ROOT)}/lift_assembly.gif ({len(frames)} frames)")
 
 
