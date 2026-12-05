@@ -132,6 +132,11 @@ LED_COLLAR_Z = 140.0
 # --- Face art --------------------------------------------------------------
 GLYPH_PIXEL = 8.5
 GLYPH_DEPTH = 1.2       # colour inlay depth (6 layers at 0.2 mm)
+# PLA inlays don't bond to a PETG body, so the inlay gets a hidden key behind
+# it: a 3-layer flange, 1 mm wider than the '?' + shadow, buried in the wall.
+# The yellow face layers in front of the flange hold it in mechanically.
+GLYPH_LOCK = 1.0        # flange overhang per side
+GLYPH_LOCK_T = 0.6      # flange thickness (3 layers), behind GLYPH_DEPTH
 GLYPH_CENTER_Z = 82.0
 SHADOW = GLYPH_PIXEL / 3
 # Original chunky pixel "?" (viewed from outside). '#' = pixel.

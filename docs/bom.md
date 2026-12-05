@@ -69,7 +69,7 @@ Loose small candy (M&Ms, Skittles) will **not** singulate. Put them in capsules.
 
 | Slot | Color | Use | Approx. amount |
 |---|---|---|---:|
-| 1 | Yellow / gold PLA (e.g. Bambu PLA Basic "Sunflower Yellow" or Matte "Mandarin Orange") | block body | ~450 g |
+| 1 | Yellow / gold (PETG in use, e.g. Bambu PETG HF Yellow; PLA works too) | block body | ~560 g |
 | 2 | White PLA (or translucent "Jade White" for glow) | "?" glyphs | ~15 g |
 | 3 | Dark brown / black PLA | glyph shadow + rivet caps | ~15 g |
 | 4 | Any PLA (or translucent PETG for the light tube) | internals | ~400 g |

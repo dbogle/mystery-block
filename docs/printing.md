@@ -1,7 +1,7 @@
 # Printing guide (Bambu A1 + AMS)
 
 All files are in [`/stl`](../stl) and [`/3mf`](../3mf). STLs come out already in
-the right orientation. Total ~1 kg of PLA and roughly 40-45 h of printer time.
+the right orientation. Total ~1 kg (yellow in PETG, the rest PLA) and roughly 45-50 h of printer time.
 
 **Just want to know what to print next?** Use the [print queue](print-queue.md):
 ready-made plates in [`/3mf/plates`](../3mf/plates), in bench-test-first order,
@@ -11,10 +11,14 @@ with grams and time per plate.
 
 | AMS slot | Colour | Used by |
 |---|---|---|
-| 1 | Yellow / gold (body) | walls, lid, hit panel |
+| 1 | Yellow / gold **PETG** (body) | walls, lid, hit panel |
 | 2 | White (or translucent white if you want the "?" to glow) | "?" glyphs |
 | 3 | Dark brown / black | glyph shadow, rivet caps |
-| 4 | Grey / any (internals) | chassis, car, belt housing, hopper, sleeves, collar |
+| 4 | Grey / any (internals), then pink | chassis, car, belt housing, sleeves, collar; pink hopper (and optionally a pink PLA hit panel) |
+
+The yellow is **PETG**, everything else PLA. PETG settings, the PLA/PETG
+inlay lock and the fit check are in
+[print-queue.md](print-queue.md#printing-the-yellow-petg).
 
 The tube looks great in **translucent PLA/PETG**: the LED ring lights it up and
 you can see the ball fly.
@@ -28,7 +32,8 @@ That keeps purge waste to a few grams per panel instead of hundreds.
 1. In Bambu Studio: **File → Import → `3mf/panel_front_left.3mf`**.
 2. When asked *"Load these files as a single object with multiple parts?"* click **Yes**.
 3. In the object list, set filaments: `body` → slot 1, `glyph` → slot 2, `shadow` → slot 3.
-4. Enable *Flush into objects' infill* (right-click object → Flushing options) to cut waste.
+4. Leave *Flush into objects' infill* **off**: the body is PETG and the "?" is PLA, which don't bond.
+   The "?" has a hidden locking flange behind the face so it stays put anyway.
 5. Slice, print. Repeat for `panel_front_left` (2× total), `panel_back`, `panel_right`.
 
 > Using STLs instead: import `panel_back.stl`, `panel_glyph.stl` and
@@ -36,7 +41,7 @@ That keeps purge waste to a few grams per panel instead of hundreds.
 
 ## Per-part settings
 
-Defaults: PLA, 0.20 mm layers, 3 walls, 15 % gyroid infill, no supports.
+Defaults: PLA (yellow parts: PETG), 0.20 mm layers, 3 walls, 15 % gyroid infill, no supports.
 
 | Part | Qty | Plate / notes | Colour | ≈ time |
 |---|---:|---|---|---:|
