@@ -49,7 +49,7 @@ def corners(v):
 # --------------------------------------------------------------------------
 # face art
 # --------------------------------------------------------------------------
-def glyph_cells(dx=0.0, dz=0.0):
+def glyph_cells(dx=0.0, dz=0.0, grow=0.0, z0=0.0, z1=GLYPH_DEPTH):
     """Pixel squares of the '?' in panel-local XY (mirrored: printed face down).
 
     Viewer coordinates (vx right, vz up when looking at the outside face)
@@ -67,8 +67,9 @@ def glyph_cells(dx=0.0, dz=0.0):
             vx0 = left + c * p + dx
             vz1 = top - r * p + dz
             # slight overlap so neighbouring pixels fuse into one solid
-            cells.append(box(-(vx0 + p + 0.01), -(vx0 - 0.01),
-                             vz1 - p - 0.01, vz1 + 0.01, 0, GLYPH_DEPTH))
+            g = grow + 0.01
+            cells.append(box(-(vx0 + p + g), -(vx0 - g),
+                             vz1 - p - g, vz1 + g, z0, z1))
     return cells
 
 
@@ -79,8 +80,16 @@ def fuse(parts):
     return out
 
 
+def make_glyph_lock():
+    """Hidden flange behind the '?' + shadow inlay (see GLYPH_LOCK in params)."""
+    z0, z1 = GLYPH_DEPTH - 0.01, GLYPH_DEPTH + GLYPH_LOCK_T
+    return fuse(glyph_cells(grow=GLYPH_LOCK, z0=z0, z1=z1)
+                + glyph_cells(SHADOW, -SHADOW, grow=GLYPH_LOCK, z0=z0, z1=z1))
+
+
 def make_glyph():
-    return fuse(glyph_cells())
+    """White '?' inlay plus its hidden locking flange (same filament)."""
+    return fuse(glyph_cells()) + make_glyph_lock()
 
 
 def make_shadow():

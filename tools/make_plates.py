@@ -9,8 +9,12 @@ and writes one plain 3MF per single-colour plate. Bambu Studio opens these with
 the parts already laid out; you only pick the filament. The multicolour wall
 panels keep their own 3MFs in /3mf (body / glyph / shadow parts).
 
+The 3MFs carry geometry only. The filament (yellow PETG, the rest PLA) comes
+from the AMS: click "Sync" next to Filament in Bambu Studio and it picks up the
+right preset per slot. See docs/print-queue.md.
+
 Grams are an estimate from the mesh (3 walls / ~1 mm shell + the part's infill,
-PLA 1.24 g/cm3). Times are the per-part estimates from docs/printing.md.
+PLA 1.24 g/cm3, PETG 1.27 g/cm3). Times are the per-part estimates from docs/printing.md.
 Bambu Studio's slice preview gives the real numbers.
 """
 from __future__ import annotations
@@ -34,11 +38,15 @@ BED = 256.0          # A1 bed, mm
 MARGIN = 8.0         # keep-out from the bed edge (brim + purge line)
 GAP = 10.0           # space between parts (brim on the tube is 5 mm)
 PLA = 1.24           # g/cm3
+PETG = 1.27          # g/cm3 (the yellow, slot 1)
 SHELL = 0.11         # cm, ~3 walls / 4-5 top+bottom layers averaged
 FIXED_DATE = (2026, 1, 1, 0, 0, 0)  # deterministic zips
 
-SLOTS = {1: "1 Yellow", 2: "2 White", 3: "3 Dark brown/black",
-         4: "4 Grey", 0: "Any colour"}
+SLOTS = {1: "1 Yellow PETG", 2: "2 White", 3: "3 Dark brown/black",
+         4: "4 Grey", 5: "Pink (in slot 4)", 0: "Any colour"}
+COLOURS = {"1": "Yellow PETG (slot 1)", "2": "White (slot 2)",
+           "3": "Dark brown/black (slot 3)", "4": "Grey / internals (slot 4)",
+           "5": "Pink (slot 4, after the grey plates)"}
 
 
 @dataclass
@@ -77,18 +85,24 @@ PLATES = [
           "As exported, no supports. Chassis **20 % infill** (heat-set inserts). "
           "Sleeves: set 100 % infill on those 4 objects.",
           "Second (overnight). Lift bench test"),
-    Plate("03_hopper", "Hopper", "4",
+    Plate("03_hopper", "Hopper", "5",
           [Part("hopper", infill=0.10, hours=8)],
+          "Pink. Swap the pink spool into slot 4 once plates 1 and 2 are done. "
           "As exported, no supports. **10 % infill**, 4 top layers on the funnel.",
           "Third (overnight)"),
     Plate("04_hit_panel", "Hit panel", "1",
           [Part("hit_panel", hours=3.5)],
-          "Textured PEI, face down as exported. **4 walls** for stiffness.",
+          "PETG (see *Printing the yellow PETG* below). Textured PEI, face down as "
+          "exported. **4 walls** for stiffness. Want it pink? Pink PLA works just as "
+          "well: print it from slot 4 with the hopper.",
           "Shell"),
     Plate("05_panel_front", "Front wall (multicolour)", "1 + 2 + 3",
           [Part("panel_front_left", hours=3.5), Part("panel_glyph", infill=1.0), Part("panel_shadow", infill=1.0)],
-          "Textured PEI, face down. Import `3mf/panel_front_left.3mf`, answer **Yes** "
-          "(single object, multiple parts), set body/glyph/shadow to slots 1/2/3.",
+          "Yellow PETG body, PLA \"?\". Textured PEI, face down. Import "
+          "`3mf/panel_front_left.3mf`, answer **Yes** (single object, multiple parts), "
+          "set body/glyph/shadow to slots 1/2/3. Bambu Studio warns *PLA and PETG "
+          "filaments detected in the mixture*: expected, click through. Turn **off** "
+          "*Flush into objects' infill* (PLA strands in PETG infill are weak).",
           "Shell", ready_3mf="3mf/panel_front_left.3mf", extra_g=5),
     Plate("06_panel_left", "Left wall (multicolour)", "1 + 2 + 3",
           [Part("panel_front_left", hours=3.5), Part("panel_glyph", infill=1.0), Part("panel_shadow", infill=1.0)],
@@ -104,7 +118,7 @@ PLATES = [
           "Shell", ready_3mf="3mf/panel_right.3mf", extra_g=5),
     Plate("09_lid", "Lid", "1",
           [Part("lid", hours=3)],
-          "Textured PEI, face down as exported. No supports.",
+          "PETG. Textured PEI, face down as exported. No supports.",
           "Shell"),
     Plate("10_rivets", "Rivet caps x20", "3",
           [Part("rivet_cap", qty=20, infill=0.15, hours=0.04)],
@@ -138,10 +152,10 @@ def volume_area(tri: np.ndarray) -> tuple[float, float]:
     return vol / 1000.0, area / 100.0  # cm3, cm2
 
 
-def grams(tri: np.ndarray, infill: float) -> float:
+def grams(tri: np.ndarray, infill: float, density: float = PLA) -> float:
     vol, area = volume_area(tri)
     shell = min(vol, area * SHELL)
-    return (shell + (vol - shell) * infill) * PLA
+    return (shell + (vol - shell) * infill) * density
 
 
 # ---------------------------------------------------------------- layout
@@ -271,20 +285,18 @@ def table(rows) -> str:
 
 
 def per_colour(rows, meshes) -> str:
-    acc = {"Yellow (slot 1)": 0.0, "White (slot 2)": 0.0,
-           "Dark brown/black (slot 3)": 0.0, "Grey / internals (slot 4)": 0.0}
+    acc = {v: 0.0 for v in COLOURS.values()}
     for pl, g, _ in rows:
         if pl.key == "11_capsules":
             continue
         if pl.ready_3mf:
-            acc["White (slot 2)"] += grams(meshes["panel_glyph"], 1.0)
-            acc["Dark brown/black (slot 3)"] += grams(meshes["panel_shadow"], 1.0)
-            acc["Yellow (slot 1)"] += g - grams(meshes["panel_glyph"], 1.0) \
-                - grams(meshes["panel_shadow"], 1.0)
+            # g was computed at PETG density for the whole panel; close enough
+            gl, sh = grams(meshes["panel_glyph"], 1.0), grams(meshes["panel_shadow"], 1.0)
+            acc[COLOURS["2"]] += gl
+            acc[COLOURS["3"]] += sh
+            acc[COLOURS["1"]] += g - gl - sh
         else:
-            key = {"1": "Yellow (slot 1)", "3": "Dark brown/black (slot 3)",
-                   "4": "Grey / internals (slot 4)"}[pl.slot]
-            acc[key] += g
+            acc[COLOURS[pl.slot]] += g
     lines = ["| Colour | ≈ g |", "|---|---:|"]
     lines += [f"| {k} | {v:.0f} |" for k, v in acc.items()]
     return "\n".join(lines)
@@ -300,7 +312,8 @@ def main() -> None:
 
     rows = []
     for pl in PLATES:
-        g = pl.extra_g + sum(p.qty * grams(meshes[p.name], p.infill) for p in pl.parts)
+        dens = PETG if pl.slot.startswith("1") else PLA
+        g = pl.extra_g + sum(p.qty * grams(meshes[p.name], p.infill, dens) for p in pl.parts)
         h = sum(p.qty * p.hours for p in pl.parts)
         rows.append((pl, g, h))
         if pl.ready_3mf:

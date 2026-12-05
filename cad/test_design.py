@@ -264,3 +264,30 @@ def test_belt_length_leaves_a_little_slack():
     loop = 2 * (axle_z - MOTOR_Z) + pi * PULLEY_PD
     slack = BELT_TEETH * 2.0 - loop
     assert 0.5 <= slack <= 3.0, f"belt slack {slack:.1f} mm"
+
+
+def test_inlay_is_locked_into_the_wall():
+    """PLA inlays don't bond to a PETG wall, so the '?' carries a hidden flange
+    that is wider than the visible inlay and buried behind the yellow face."""
+    glyph, shadow = m.make_glyph(), m.make_shadow()
+    lock = m.make_glyph_lock()
+    face = m.fuse(m.glyph_cells()) + m.fuse(m.glyph_cells(SHADOW, -SHADOW))
+    # inlay pieces and every wall body are disjoint and fill the blank exactly
+    assert overlap(glyph, shadow) < TOL
+    for kind in ("plain", "back", "right"):
+        body = m.make_side_panel(kind)
+        assert overlap(body, glyph) < TOL and overlap(body, shadow) < TOL
+    # flange is hidden: nothing of it within GLYPH_DEPTH of the face
+    bb = lock.bounding_box()
+    assert bb.min.Z >= GLYPH_DEPTH - 0.02
+    assert bb.max.Z <= T - RIVET_FLOOR  # stays well inside the 6 mm wall
+    # and it overhangs the visible inlay on every side (the mechanical key)
+    fb = face.bounding_box()
+    for a in "XY":
+        assert getattr(bb.min, a) <= getattr(fb.min, a) - GLYPH_LOCK + 0.05
+        assert getattr(bb.max, a) >= getattr(fb.max, a) + GLYPH_LOCK - 0.05
+    # flange area exceeds the face opening by the overhang ring
+    assert lock.volume / GLYPH_LOCK_T > face.volume / GLYPH_DEPTH * 1.15
+    # and misses the rivet bores
+    for c in m._rivet_bores(m.side_rivets()):
+        assert overlap(lock, c) < TOL
