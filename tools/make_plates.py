@@ -98,23 +98,28 @@ PLATES = [
           "Shell"),
     Plate("05_panel_front", "Front wall (multicolour)", "1 + 2 + 3",
           [Part("panel_front_left", hours=3.5), Part("panel_glyph", infill=1.0), Part("panel_shadow", infill=1.0)],
-          "Yellow PETG body, PLA \"?\". Textured PEI, face down. Import "
-          "`3mf/panel_front_left.3mf`, answer **Yes** (single object, multiple parts), "
-          "set body/glyph/shadow to slots 1/2/3. Bambu Studio warns *PLA and PETG "
-          "filaments detected in the mixture*: expected, click through. Turn **off** "
-          "*Flush into objects' infill* (PLA strands in PETG infill are weak).",
+          "Yellow PETG body, white PETG \"?\", brown/orange PLA shadow. Textured PEI, "
+          "face down. Import `3mf/panel_front_left.3mf`, answer **Yes** (single object, "
+          "multiple parts), set body/glyph/shadow to the yellow PETG / white PETG / "
+          "brown PLA slots. **Move the prime tower**: the 160 mm panel lands in the "
+          "middle of the bed, on top of the tower's default spot (slicing then fails "
+          "with *Conflicts of gcode paths ... WipeTower <-> body*). In Prepare, select "
+          "all (Cmd+A), drag the panel to the right edge of the bed, then drag the tower "
+          "to the middle of the left edge. Bambu Studio warns *PLA and PETG filaments "
+          "detected in the mixture*: expected, click through. Turn **off** *Flush into "
+          "objects' infill* (PLA strands in PETG infill are weak).",
           "Shell", ready_3mf="3mf/panel_front_left.3mf", extra_g=5),
     Plate("06_panel_left", "Left wall (multicolour)", "1 + 2 + 3",
           [Part("panel_front_left", hours=3.5), Part("panel_glyph", infill=1.0), Part("panel_shadow", infill=1.0)],
-          "Same file as the front wall, print it a second time.",
+          "Same file and setup as the front wall, print it a second time.",
           "Shell", ready_3mf="3mf/panel_front_left.3mf", extra_g=5),
     Plate("07_panel_back", "Back wall (multicolour)", "1 + 2 + 3",
           [Part("panel_back", hours=3.5), Part("panel_glyph", infill=1.0), Part("panel_shadow", infill=1.0)],
-          "As above with `3mf/panel_back.3mf` (wall-mount holes).",
+          "As above (same slots, same tower move) with `3mf/panel_back.3mf` (wall-mount holes).",
           "Shell", ready_3mf="3mf/panel_back.3mf", extra_g=5),
     Plate("08_panel_right", "Right wall (multicolour)", "1 + 2 + 3",
           [Part("panel_right", hours=3.5), Part("panel_glyph", infill=1.0), Part("panel_shadow", infill=1.0)],
-          "As above with `3mf/panel_right.3mf` (USB-C jack hole).",
+          "As above (same slots, same tower move) with `3mf/panel_right.3mf` (USB-C jack hole).",
           "Shell", ready_3mf="3mf/panel_right.3mf", extra_g=5),
     Plate("09_lid", "Lid", "1",
           [Part("lid", hours=3)],
