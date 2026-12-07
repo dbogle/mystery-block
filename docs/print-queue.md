@@ -40,10 +40,10 @@ layers, 3 walls, 15 % gyroid infill, **no supports**.
 2. **Chassis + sleeves + LED collar.** As exported, no supports. Chassis **20 % infill** (heat-set inserts). Sleeves: set 100 % infill on those 4 objects.
 3. **Hopper.** Pink. Swap the pink spool into slot 4 once plates 1 and 2 are done. As exported, no supports. **10 % infill**, 4 top layers on the funnel.
 4. **Hit panel.** PETG (see *Printing the yellow PETG* below). Textured PEI, face down as exported. **4 walls** for stiffness. Want it pink? Pink PLA works just as well: print it from slot 4 with the hopper.
-5. **Front wall (multicolour).** Yellow PETG body, PLA "?". Textured PEI, face down. Import `3mf/panel_front_left.3mf`, answer **Yes** (single object, multiple parts), set body/glyph/shadow to slots 1/2/3. Bambu Studio warns *PLA and PETG filaments detected in the mixture*: expected, click through. Turn **off** *Flush into objects' infill* (PLA strands in PETG infill are weak).
-6. **Left wall (multicolour).** Same file as the front wall, print it a second time.
-7. **Back wall (multicolour).** As above with `3mf/panel_back.3mf` (wall-mount holes).
-8. **Right wall (multicolour).** As above with `3mf/panel_right.3mf` (USB-C jack hole).
+5. **Front wall (multicolour).** Yellow PETG body, white PETG "?", brown/orange PLA shadow. Textured PEI, face down. Import `3mf/panel_front_left.3mf`, answer **Yes** (single object, multiple parts), set body/glyph/shadow to the yellow PETG / white PETG / brown PLA slots. **Move the prime tower**: the 160 mm panel lands in the middle of the bed, on top of the tower's default spot (slicing then fails with *Conflicts of gcode paths ... WipeTower <-> body*). In Prepare, select all (Cmd+A), drag the panel to the right edge of the bed, then drag the tower to the middle of the left edge. Bambu Studio warns *PLA and PETG filaments detected in the mixture*: expected, click through. Turn **off** *Flush into objects' infill* (PLA strands in PETG infill are weak).
+6. **Left wall (multicolour).** Same file and setup as the front wall, print it a second time.
+7. **Back wall (multicolour).** As above (same slots, same tower move) with `3mf/panel_back.3mf` (wall-mount holes).
+8. **Right wall (multicolour).** As above (same slots, same tower move) with `3mf/panel_right.3mf` (USB-C jack hole).
 9. **Lid.** PETG. Textured PEI, face down as exported. No supports.
 10. **Rivet caps x20.** Face down. **0.12 mm layers** look nicer.
 11. **Capsules x6 (optional).** Rim down, 0.12 mm layers, 2 walls. Only if you want printed capsules instead of / as well as the bought 32 mm ones.
@@ -92,6 +92,7 @@ and 3 more colour-change layers. When you slice:
   fine for this part: click through.
 * Bed temperature: keep the PETG value (70 °C). PLA prints fine at that on
   textured PEI for these few thin layers.
+* Move the prime tower clear of the panel (see *Multicolour walls* below).
 * Turn **off** *Flush into objects' infill*: purged PLA inside PETG infill makes
   weak layers. Flushing into the prime tower costs a few grams more.
 
@@ -146,10 +147,15 @@ Per-object settings (right-click an object → **Add settings**):
 * **Plates 10, 11:** 0.12 mm layer height for the whole plate.
 
 **Multicolour walls (5-8):** these use the existing 3MFs in `/3mf`. Import, click
-**Yes** to *single object with multiple parts*, then set `body` → 1,
-`glyph` → 2, `shadow` → 3 (details in
-[printing.md](printing.md#multicolour-wall-panels-the-important-bit)). The
-colour swaps only happen in the first 1.2 mm, so purge is only a few grams.
+**Yes** to *single object with multiple parts*, then set `body` → yellow PETG,
+`glyph` → white PETG, `shadow` → brown/orange PLA (details in
+[printing.md](printing.md#multicolour-wall-panels-the-important-bit)). Then
+**move the prime tower** before slicing: Cmd+A, drag the panel to the right
+edge of the bed, drag the tower to the middle of the left edge. Bambu Studio
+centres imported parts, so the 160 mm panel always lands on the tower's
+default spot and slicing fails with *Conflicts of gcode paths at layer 1
+(WipeTower <-> body)*. Rotating isn't needed. The colour swaps only happen in
+the first 1.2 mm, so purge is only a few grams.
 
 ## Optional: glowing tube
 
