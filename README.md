@@ -38,7 +38,7 @@ Run `python -m http.server -d docs/viewer` and open http://localhost:8000.
 1. **Order parts:** [docs/bom.md](docs/bom.md) (~$110-140, all common stock).
 2. **Print:** [docs/print-queue.md](docs/print-queue.md) (plate-by-plate order, ~1 kg: yellow PETG + PLA, ~45 h) and [docs/printing.md](docs/printing.md) (per-part settings, AMS colour plan).
 3. **Wire:** [docs/wiring.md](docs/wiring.md).
-4. **Assemble:** [docs/assembly.md](docs/assembly.md) (~3 h).
+4. **Assemble:** [step-by-step manual](docs/assembly-manual.md) ([PDF](docs/assembly-manual.pdf)), overview in [docs/assembly.md](docs/assembly.md) (~3 h).
 5. **Flash:** [firmware/README.md](firmware/README.md) and copy `audio/sd/` to a microSD.
 
 Fill it with **32 mm vending capsules** (put candy or a tiny figure inside) or
