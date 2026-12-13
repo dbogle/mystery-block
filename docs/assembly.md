@@ -1,5 +1,14 @@
 # Assembly guide
 
+> **New: [step-by-step manual](assembly-manual.md)** ([printable PDF](assembly-manual.pdf)):
+> 37 numbered steps, one or a few parts each, with a picture and the exact
+> hardware for every step. It is the recommended order and differs from the
+> short version below in three places: the chassis sits on **30-40 mm** blocks
+> (so the walls can go on over them), the firmware is flashed and tested
+> **before the hopper goes on** (the hopper closes the electronics bay), and
+> the **walls go on before the hit panel** (the block then stands on its lid
+> for the hit-panel screws).
+
 Time: ~3 hours once everything is printed. Read it through once first.
 
 ![Exploded](../images/renders/exploded.png)

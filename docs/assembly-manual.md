@@ -1,0 +1,328 @@
+# Assembly manual
+
+Step by step, one or a few parts per step, with the hardware each step needs.
+Printable version: [assembly-manual.pdf](assembly-manual.pdf) (the hardware boxes
+are actual size when printed at 100 % on US Letter).
+
+In every picture the part being added is **orange** and the red arrow shows how it
+goes in. **Front** = the side with the belt housing; left / right as seen from the front.
+
+Regenerate with `python cad/manual.py` (about 5 minutes).
+
+## Prep: inserts and magnets
+
+### 1. Heat-set inserts in the chassis edges
+
+![](../images/assembly/manual/01_inserts_chassis.png)
+
+**You need:** 8× M3 heat-set insert
+
+Soldering iron at about 220 °C (PLA). Set an M3 insert in each of the 8 holes in the side edges of the deck, 2 per side. Push gently and straight until it is flush, then hold something flat on it for a few seconds while it cools.
+
+> ⚠️ The walls screw into these, so keep them straight and flush.
+
+### 2. M4 inserts under the deck
+
+![](../images/assembly/manual/02_inserts_m4.png)
+
+**You need:** 4× M4 heat-set insert
+
+Turn the chassis over. Set the 4 M4 inserts in the holes near the corners of the deck's underside. These take the hit-panel guide screws.
+
+### 3. Heat-set inserts in the hopper
+
+![](../images/assembly/manual/03_inserts_hopper.png)
+
+**You need:** 8× M3 heat-set insert
+
+Same again on the hopper: one M3 insert in each of the 8 holes on the outside faces of the four corner columns, 2 per side.
+
+### 4. Magnets in the hopper columns
+
+![](../images/assembly/manual/04_magnets_hopper.png)
+
+**You need:** 4× 6×3 mm magnet, 1× CA glue
+
+Stack all 8 lid magnets into one column so they agree. Take them off the SAME end of the stack, one at a time, and press one into the pocket on top of each corner column with a drop of CA glue. Put a marker dot on the face that shows.
+
+### 5. Magnets in the lid
+
+![](../images/assembly/manual/05_magnets_lid.png)
+
+**You need:** 4× 6×3 mm magnet, 1× CA glue
+
+Lid upside down. Before gluing each lid magnet, hold it over a column magnet: it must PULL toward it. Then press it into a pocket in the lid's underside with a drop of CA.
+
+> ⚠️ A magnet glued the wrong way round pushes the lid off. Test each one first.
+
+### 6. Rivet caps on the lid
+
+![](../images/assembly/manual/06_caps_lid.png)
+
+**You need:** 4× rivet cap (printed), 1× CA glue
+
+Lid right way up. Press a rivet cap into each of the 4 shallow holes on top, with a small drop of CA.
+
+### 7. Magnet in the hit panel
+
+![](../images/assembly/manual/07_magnet_hit.png)
+
+**You need:** 1× 6×3 mm magnet, 1× CA glue
+
+One magnet into the pocket on top of the small round post on the hit panel (the side with the four bosses). Drop of CA. Either way up.
+
+## Chassis: sensor and speaker
+
+### 8. Hit sensor under the deck
+
+![](../images/assembly/manual/08_hit_sensor.png)
+
+**You need:** 1× SS49E Hall sensor, 1× hot glue
+
+Chassis upside down. Lay an SS49E flat in the small pocket next to the hole, branded face toward you (it faces the hit panel), and bend its legs so they go through the hole to the top. A dab of hot glue. Label its leads HIT.
+
+### 9. Speaker in its seat
+
+![](../images/assembly/manual/09_speaker.png)
+
+**You need:** 1× 40 mm speaker, 1× hot glue
+
+Chassis right way up. Drop the speaker into the round seat at the front-left of the deck, cone facing DOWN (it plays through the grille and the hit panel). Hot glue around the rim.
+
+## Lift
+
+### 10. Chassis up on blocks
+
+![](../images/assembly/manual/10_blocks.png)
+
+**You need:** 2× blocks or books, 30-40 mm tall
+
+Stand the chassis on two blocks or books 30-40 mm tall, set in from the edges as shown. The car pokes out under the deck, the housing screws go in from below, and later the walls slide down past the blocks. Keep it on these blocks until the hit-panel steps.
+
+### 11. Pulley onto the motor shaft
+
+![](../images/assembly/manual/11_pulley.png)
+
+**You need:** 1× N20 gear motor, 1× GT2 20T pulley, 3 mm bore, 1× 1.5 mm hex key
+
+On the table. Hub (the end with the set screws) toward the motor. Turn it so a set screw sits on the FLAT of the D-shaft and snug it lightly with the small hex key. You line it up in the next step.
+
+### 12. Motor into its cradle
+
+![](../images/assembly/manual/12_motor.png)
+
+**You need:** 2× small zip tie
+
+Lay the motor in the U-channel, shaft toward the tube, pulley in the pocket in the deck. Slide the pulley along the shaft until its teeth line up with the slot in front of the round tube socket, then tighten its set screw. Strap the motor down with two zip ties through the slots.
+
+> ⚠️ From now on don't turn the pulley by hand: the gearbox barely turns backwards.
+
+### 13. Magnet in the car's belt clamp
+
+![](../images/assembly/manual/13_car_magnet.png)
+
+**You need:** 1× 6×3 mm magnet, 1× CA glue
+
+On the table. A drop of CA in the round pocket on the RIGHT face of the belt clamp (the end of the car's arm). Press the magnet in flush. Either way up.
+
+### 14. Lift sensors into the belt housing
+
+![](../images/assembly/manual/14_lift_sensors.png)
+
+**You need:** 2× SS49E Hall sensor, 1× glue
+
+On the table. The two pockets on the RIGHT wall of the housing take one SS49E each, slid in from above: legs UP, flat printed face against the housing. Lower = BOTTOM sensor, upper = TOP sensor. A dab of glue each, and label the leads now.
+
+### 15. Car into the chassis
+
+![](../images/assembly/manual/15_car.png)
+
+Straight down into the round hole in the deck, arm to the FRONT (over the pulley). It stops when the sloped web under the arm rests in the slot in the deck.
+
+### 16. Tube over the car
+
+![](../images/assembly/manual/16_tube.png)
+
+Slot to the FRONT (the arm runs in it), window to the BACK, small rib to the RIGHT. Slide it down over the car into the round socket.
+
+### 17. Belt and pinch screw
+
+![](../images/assembly/manual/17_belt.png)
+
+**You need:** 1× M3×8 button head, 1× GT2 belt, 123 teeth (246 mm)
+
+Cut the belt to 123 teeth (246 mm). Teeth toward the pulley, feed one end under the pulley and up into the clamp slot from BELOW, until you see it in the screw hole. The other end goes into the slot from ABOVE until it touches the first. Screw the M3×8 in from the LEFT until it pinches both ends (it cuts its own thread).
+
+> ⚠️ Do this before the housing: the screw is out of reach once it is on. Longer than M3×8 hits the magnet.
+
+### 18. Belt housing and its 2 screws
+
+![](../images/assembly/manual/18_housing.png)
+
+**You need:** 2× M3×14 button head
+
+Lower the housing straight down, foot tab to the FRONT, belt loop out of the opening at the top and the arm inside. The notch in the right wall goes over the pulley hub. From under the deck, two M3×14 up into the foot tab.
+
+> ⚠️ M3×14 (12-16 work). M3×8 is too short to get through the 10 mm deck.
+
+### 19. Idler at the top
+
+![](../images/assembly/manual/19_idler.png)
+
+**You need:** 1× M3×25 socket head, 1× M3 nyloc nut, 1× GT2 20T toothless idler
+
+Slip the idler into the top of the belt loop through the opening. Push the M3×25 in from the LEFT through the housing and the idler. Nyloc on the right, snug: the idler must still spin.
+
+## Electronics
+
+### 20. Boards on the deck
+
+![](../images/assembly/manual/20_boards.png)
+
+**You need:** 1× perfboard with Nano + DFPlayer, 1× MX1508 motor driver, 1× foam tape or zip ties
+
+Nano and DFPlayer on the perfboard (see wiring.md). Stick the perfboard on the back half of the deck with foam tape, or zip-tie it through the hole grid. Nano USB port to the LEFT edge. The motor driver goes next to the motor. Leave the USB-C jack and LED ring leads long (25 cm).
+
+> ⚠️ Spot shown is a suggestion: anywhere on the hole grid works. Use plugs (JST/Dupont) on every lead that goes to the walls or the LED ring.
+
+### 21. Wire it up
+
+![](images/wiring.png)
+
+**You need:** 1× 1000 µF cap, 100 nF cap, 1× 330 Ω and 1 kΩ resistors, 1× hookup wire, plugs
+
+Follow the wiring diagram (docs/wiring.md): USB-C jack, 1000 µF cap, Nano, DFPlayer, motor driver, 3 Hall sensors (HIT = A0, BOTTOM = A1, TOP = A2), LED ring on D6 through 330 Ω, speaker on SPK1/SPK2. 100 nF ceramic across the motor tabs.
+
+### 22. Flash and test BEFORE closing it up
+
+![](../images/assembly/manual/20_boards.png)
+
+**You need:** 1× microSD card, 1-32 GB, 1× USB cable for the Nano
+
+Copy audio/sd to a FAT32 microSD card (folder 01 at the root) and put it in the DFPlayer. Flash firmware/mystery_block over the Nano's USB. Power from the USB-C jack: chime, ring shimmer, car drives DOWN. Send f in the Serial Monitor (115200): the car rises, waits, comes down. Wave a magnet under the HIT sensor: coin sound + lift.
+
+> ⚠️ The hopper closes the electronics bay. Once it is on you can't reach the Nano or the SD card without taking a wall off, so test everything now. Never plug in the Nano's USB and the USB-C jack at the same time.
+
+## Hopper and light
+
+### 23. Hopper over the tube
+
+![](../images/assembly/manual/23_hopper.png)
+
+Thread the LED-ring lead (plug end first) up through the round wire hole at the front-right of the hopper floor. Lower the hopper over the tube and housing: the rib on the tube goes in the slot, the housing through its cutout, the four corner pegs into the holes underneath. It rests there; the walls clamp it.
+
+> ⚠️ The wire hole is 8 mm: a Dupont plug goes through, a JST-XH plug may not.
+
+### 24. LED collar and ring
+
+![](../images/assembly/manual/24_collar.png)
+
+**You need:** 1× M3×6 (optional), 1× 24-LED WS2812 ring, 1× hot glue
+
+Slide the LED collar down onto the top of the tube, disc down, until its top is about 2 mm below the tube top. Lock it with the M3 screw in its side (or a wrap of tape). Hot glue the 24-LED ring on the disc, LEDs UP, and plug in its lead.
+
+> ⚠️ The collar screw is not in the BOM: any short M3 (4-8 mm) works, or use tape.
+
+## Walls and lid
+
+### 25. USB-C jack in the right wall
+
+![](../images/assembly/manual/25_usb_jack.png)
+
+**You need:** 1× USB-C panel jack + nut
+
+The right wall is the one with the round 12 mm hole. Jack in from the outside, nut on the inside, finger tight plus a quarter turn.
+
+### 26. Back wall
+
+![](../images/assembly/manual/26_wall_back.png)
+
+**You need:** 4× M3×8 button head
+
+Hold the wall against the core and start all four M3×8 by hand through the rivet holes (two into the deck, two into the hopper) before tightening any of them. The back wall has two holes high up for wall mounting.
+
+### 27. Right wall
+
+![](../images/assembly/manual/27_wall_right.png)
+
+**You need:** 4× M3×8 button head
+
+Hold the wall against the core and start all four M3×8 by hand through the rivet holes (two into the deck, two into the hopper) before tightening any of them. Plug the USB-C jack lead into the perfboard first.
+
+### 28. Front wall
+
+![](../images/assembly/manual/28_wall_front.png)
+
+**You need:** 4× M3×8 button head
+
+Hold the wall against the core and start all four M3×8 by hand through the rivet holes (two into the deck, two into the hopper) before tightening any of them.
+
+### 29. Left wall
+
+![](../images/assembly/manual/29_wall_left.png)
+
+**You need:** 4× M3×8 button head
+
+Hold the wall against the core and start all four M3×8 by hand through the rivet holes (two into the deck, two into the hopper) before tightening any of them. The mitred corners close with a hairline V-groove.
+
+### 30. Rivet caps
+
+![](../images/assembly/manual/30_wall_caps.png)
+
+**You need:** 16× rivet cap (printed)
+
+Press a rivet cap into each of the 16 rivet holes over the screw heads. If one is loose, a tiny dot of hot glue (it still pries off if you ever need to take a wall off).
+
+### 31. Lid on
+
+![](../images/assembly/manual/31_lid.png)
+
+Lid on top, round hole over the tube. The magnets click it into place. Lift it off to load capsules.
+
+## Hit panel
+
+### 32. Turn it over onto the lid
+
+![](../images/assembly/manual/32_flip.png)
+
+Turn the whole block over so it stands on its lid, and take out the two blocks. The bottom of the deck is now on top, with the four M4 inserts.
+
+### 33. O-rings and sleeves
+
+![](../images/assembly/manual/33_sleeves.png)
+
+**You need:** 4× O-ring 8 mm ID × 2 mm, 4× sleeve (printed)
+
+Roll an O-ring onto each printed sleeve and stand one sleeve on each M4 insert. The O-ring ends up between the panel boss and the deck: it is the bumper.
+
+### 34. Hit panel and 4 guide screws
+
+![](../images/assembly/manual/34_hit_panel.png)
+
+**You need:** 4× M4×30 button head, 4× M4 washer, 12 mm OD
+
+Lay the hit panel on, bosses down over the sleeves (the magnet post goes next to the hit sensor). In each corner: washer on an M4×30, through the panel and sleeve into the insert. Tighten until snug. The sleeve is the spacer, so you can't squash anything.
+
+### 35. Check the panel moves
+
+![](../images/assembly/manual/35_panel_check.png)
+
+Turn the block back up. The panel hangs 4 mm and falls back freely when you push it up. If it sticks, open the boss holes a little with an 8.5 mm drill.
+
+## Finish
+
+### 36. Load and test
+
+![](../images/assembly/manual/36_load.png)
+
+**You need:** 19× 32 mm capsules (up to)
+
+Lid off, pour in 15-19 capsules (32 mm), lid back on. Hold the block up and tap the bottom: coin sound, gold flash, a capsule rises out of the lid and waits 8 s. Every 10th hit is a bonus.
+
+### 37. Mount it on the wall
+
+![](../images/assembly/manual/37_mount.png)
+
+**You need:** 2× #8 / 4 mm wood screw + wall anchor
+
+Head height. Mark the two holes in the back wall (56 mm apart, 143 mm above the bottom), drill and fit anchors. Lid off, capsules out, and drive the two screws from inside with a stubby screwdriver. Run the USB-C cable down from the right side.
