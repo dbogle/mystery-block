@@ -104,6 +104,8 @@ IDLER_SCREW_L = 25.0    # M3 idler axle, head left, nyloc right
 BUTTON_HEAD_H = 1.65    # ISO 7380 M3
 NYLOC_H = 4.0
 BELT_TEETH = 123        # cut the open GT2 belt to this many teeth (2 mm pitch)
+SENSOR_NOTCH_X = 5.0    # hopper notch beside the housing (+X): seats stick out 2.6 mm + wires
+SENSOR_NOTCH_CLEAR = 0.4
 
 # --- Structure --------------------------------------------------------------
 LID_IN = S - T                 # 154: underside of lid

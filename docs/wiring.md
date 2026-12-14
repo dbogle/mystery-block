@@ -14,9 +14,9 @@
 | SS49E (hit) VCC / GND / OUT | +5 V / GND / **A0** | pins left→right with the printed face toward you |
 | SS49E (lift bottom) VCC / GND / OUT | +5 V / GND / **A1** | lower seat on the belt housing |
 | SS49E (lift top) VCC / GND / OUT | +5 V / GND / **A2** | upper seat on the belt housing |
-| MX1508 **VCC (VM)** / GND | +5 V / GND | the motor runs straight off the 5 V supply |
-| Nano **D5** / **D9** | MX1508 **IN1** / **IN2** | channel A or B, either works |
-| MX1508 **OUT1 / OUT2** | N20 motor | solder a **100 nF** ceramic across the motor tabs |
+| MX1508 **+** / **−** | +5 V / GND | the motor runs straight off the 5 V supply (HW-354 board labels; some boards say VCC/VM and GND) |
+| Nano **D5** / **D9** | MX1508 **IN1** / **IN2** | IN1/IN2 drive the MOTOR-A pair. IN3/IN4 and MOTOR-B (second channel) stay empty |
+| MX1508 **MOTOR-A** (2 holes) | N20 motor | either way round (some boards label these OUT1/OUT2). Solder a **100 nF** ceramic across the motor tabs |
 | Nano **D6** | 330 Ω → LED ring **DIN** | resistor near the ring |
 | LED ring 5V / GND | +5 V / GND rails | |
 | Nano **D10** (RX) | DFPlayer **TX** | |
