@@ -5,7 +5,8 @@
 // motor drives a GT2 belt that raises the car until the capsule sits on top
 // of the lid, holds it there for the kid to take, then lowers the car so the
 // next capsule rolls in. Plus chime + LEDs.
-// Bench test: send 'f' in the Serial Monitor (115200) to fake a hit.
+// Bench test: send 'f' in the Serial Monitor (115200) to fake a hit, 's' for
+// live sensor readings.
 //
 // Board: Arduino Nano (ATmega328P). Libraries (Library Manager):
 //   - DFRobotDFPlayerMini
@@ -121,9 +122,37 @@ static void frameFault(uint32_t now) {
   leds.fill(on ? leds.Color(255, 0, 0) : 0);
 }
 
+static const char* const kLiftStates[] = {"HOMING", "DOWN", "RAISING",
+                                          "HOLDING", "LOWERING", "FAULT"};
+
+// 's' in the Serial Monitor: raw Hall readings (about 512 with no magnet;
+// a magnet moves them up or down) and the lift state.
+static void printStatus() {
+  Serial.print(F("hit A0="));
+  Serial.print(analogRead(PIN_HALL));
+  Serial.print(F(" (baseline "));
+  Serial.print(detector.baseline());
+  Serial.print(F(", hit at +/-"));
+  Serial.print(HIT_THRESHOLD);
+  Serial.print(F(")  bottom A1="));
+  Serial.print(analogRead(PIN_LIFT_BOTTOM));
+  Serial.print(F("  top A2="));
+  Serial.print(analogRead(PIN_LIFT_TOP));
+  Serial.print(F("  lift="));
+  Serial.print(kLiftStates[lift.state()]);
+  Serial.print(F("  hits="));
+  Serial.println(hitCount);
+}
+
 // ---- setup / loop ---------------------------------------------------------------
 void setup() {
   Serial.begin(115200);
+  // Nano R4 (native USB): the port re-enumerates after reset, so give the
+  // Serial Monitor up to 3 s to reconnect before printing. A classic Nano's
+  // Serial is always "ready", so this costs nothing there.
+  uint32_t serialWait = millis();
+  while (!Serial && millis() - serialWait < 3000) {
+  }
   pinMode(PIN_DF_BUSY, INPUT_PULLUP);
   pinMode(PIN_MOTOR_A, OUTPUT);
   pinMode(PIN_MOTOR_B, OUTPUT);
@@ -143,6 +172,7 @@ void setup() {
   detector.begin((int)(sum / 64));
   Serial.print(F("Mystery Block ready. Hall baseline = "));
   Serial.println(detector.baseline());
+  Serial.println(F("Send f = fake hit, s = sensor readings."));
 
 #if SOUND_ENABLED
   dfSerial.begin(9600);
@@ -164,7 +194,11 @@ void loop() {
   uint32_t now = millis();
 
   bool fireNow = detector.update(analogRead(PIN_HALL), now);
-  if (Serial.available() && Serial.read() == 'f') fireNow = true;
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == 'f') fireNow = true;   // fake a hit
+    if (c == 's') printStatus();    // one line of live sensor readings
+  }
 
   if (fireNow) {
     lastHitMs = now;
