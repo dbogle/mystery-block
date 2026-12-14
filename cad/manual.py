@@ -502,29 +502,110 @@ def build_steps():
                      ((0, BELT_Y, AXLE_Z + 46), "idler")]),
     ]
 
-    P = "Electronics"
+    P = "Electronics: the perfboard"
+    PB = "images/assembly/manual/perfboard_{}.png"
+    steps += [
+        Step(P, "perf_layout", "Place the Nano and DFPlayer",
+             ["Perfboard holes are NOT connected to each other: every connection is a",
+              "wire you add underneath. Set the Nano along one long edge, USB-C port",
+              "hanging just over the edge. Leave a gap and put the DFPlayer below it,",
+              "SD card slot facing OUT so the card can come out."],
+             image=PB.format(1),
+             hw=[HW(1, "text", "5×7 cm perfboard"), HW(1, "text", "Nano R4 (with header pins)"),
+                 HW(1, "text", "DFPlayer Mini")],
+             note="Every pin of both rows must go through a hole, not onto the solid pad strip "
+                  "along the board edge. The Nano's right-hand row carries D5, D6, D9, D10, D11."),
+        Step(P, "solder_nano", "Solder the Nano's pins",
+             ["Iron at about 330 °C for leaded solder, 350-370 °C for lead-free.",
+              "Solder ONE corner pin, check the Nano sits flat and square, then do the",
+              "rest: heat pin and pad together for a second, feed solder into the joint",
+              "(not onto the iron), stop at a small shiny cone. Solder every pin."],
+             image=PB.format(1),
+             hw=[HW(1, "text", "solder + soldering iron")],
+             note="No Nano header pins? Solder a header strip onto the Nano first. "
+                  "Female header sockets (optional) let you unplug the modules later."),
+        Step(P, "solder_df", "Solder the DFPlayer's pins",
+             ["Same again for the DFPlayer: one corner pin first, check it sits flat,",
+              "then all 16 pins."],
+             image=PB.format(1),
+             hw=[HW(1, "text", "solder")]),
+        Step(P, "trim_flip", "Trim the pins and turn the board over",
+             ["Cut every pin just above its solder cone (about 1 mm) with flush cutters,",
+              "holding a finger over it so the bit doesn't fly. Then flip the board over",
+              "left-to-right. All the wiring from here on is on this side."],
+             image=PB.format(2),
+             hw=[HW(1, "text", "flush cutters")],
+             note="DFPlayer pins: 1 VCC, 2 RX, 3 TX, 6 + 8 speaker, 7 + 10 GND. Pin 1 and pin 16 are at "
+                  "the same end. The two GND pins beep (continuity) to the SD card's metal case."),
+        Step(P, "rails", "Two bare wires: the power rails",
+             ["A rail is a long bare wire many things connect to. Straighten two bare",
+              "wires (cut resistor legs or stripped solid wire). Lay one along column D",
+              "(+5 V) and one along column B (GND), rows 2-14, and solder each to a pad",
+              "every 3 holes. Mark + and - on the top side."],
+             image=PB.format(3),
+             hw=[HW(2, "text", "bare wire, ~4 cm")]),
+        Step(P, "power_wires", "Power wires to the rails",
+             ["INSULATED wire, stripped 3 mm at each end. Nano 5V and DFPlayer VCC to",
+              "the +5 V rail; Nano GND and DFPlayer GND to the GND rail. Solder each end",
+              "onto the pin stub or straight onto the rail wire."],
+             image=PB.format(4),
+             hw=[HW(4, "text", "insulated hookup wire")],
+             note="Insulated wires may cross a rail; bare wire never may. Check now: multimeter on "
+                  "continuity, +5 V rail to GND rail must NOT beep."),
+        Step(P, "data_wires", "The two data wires",
+             ["Nano D10 straight to DFPlayer TX (pin 3). Nano D11 to one leg of the",
+              "1 kΩ resistor; its other leg to DFPlayer RX (pin 2). The resistor goes in",
+              "from the top through two free holes, legs soldered underneath."],
+             image=PB.format(5),
+             hw=[HW(1, "text", "1 kΩ resistor"), HW(2, "text", "insulated hookup wire")],
+             note="The 1 kΩ resistor stops a buzz from the speaker."),
+        Step(P, "usb_jack", "USB-C jack through the right wall",
+             ["Do this BEFORE soldering the jack's leads: the jack only fits through the",
+              "hole on its own. The right wall is the one with the round 12 mm hole.",
+              "Push the leads through from the OUTSIDE, then the jack, nut on the inside,",
+              "finger tight plus a quarter turn. The wall now stays tethered to the board."],
+             [Piece("right wall", wall("right"), YELLOW),
+              Piece("right glyph", wall_art("right")[0], GLYPH_C),
+              Piece("right shadow", wall_art("right")[1], BROWN),
+              Piece("jack", jack, NEW, (60, 0, 0)), Piece("jack nut", jack_nut, NEW, (-40, 0, 0))],
+             hw=[HW(1, "text", "USB-C panel jack + nut"), HW(1, "text", "right wall (round hole)")],
+             note="Leave the leads long (about 25 cm) so the wall can sit beside the block while you work.",
+             bench=True, view=(20, 35),
+             labels=[((S / 2 + 75, -USB_JACK[0], USB_JACK[1] + 22), "jack (outside)"),
+                     ((S / 2 - 45, -USB_JACK[0], USB_JACK[1] + 22), "nut (inside)")]),
+        Step(P, "cap_led", "USB-C power, big capacitor, LED plug",
+             ["USB-C jack leads (jack already through the wall): red to +5 V, black to",
+              "GND. 1000 µF capacitor: long leg to +5 V, striped leg to GND. LED plug:",
+              "3 header pins: one to +5 V, one to GND, one through the 330 Ω resistor",
+              "to Nano D6."],
+             image=PB.format(6),
+             hw=[HW(1, "text", "1000 µF capacitor"), HW(1, "text", "330 Ω resistor"),
+                 HW(3, "text", "male header pins (LED plug)")],
+             note="The capacitor is polarised: striped leg to GND or it can pop. It smooths the "
+                  "current bursts from the LEDs and motor so the Nano doesn't reset."),
+    ]
+    P = "Electronics: on the deck"
     steps += [
         Step(P, "boards", "Boards on the deck",
-             ["Nano and DFPlayer on the perfboard (see wiring.md). Stick the perfboard",
-              "on the back half of the deck with foam tape, or zip-tie it through the",
-              "hole grid. Nano USB port to the LEFT edge. The motor driver goes next",
-              "to the motor. Leave the USB-C jack and LED ring leads long (25 cm)."],
+             ["Stick the perfboard on the back half of the deck with foam tape (or",
+              "zip-tie it through the hole grid), Nano USB port toward the LEFT edge.",
+              "The MX1508 motor driver goes next to the motor. Keep the right wall",
+              "(with the USB-C jack) beside the block."],
              [Piece("perfboard", perfboard() + nano() + dfplayer(), NEW, (0, 0, 45), final=GREEN),
               Piece("mx1508", mx1508(), NEW, (0, 0, 45), final=BLUE)],
-             hw=[HW(1, "text", "perfboard with Nano + DFPlayer"), HW(1, "text", "MX1508 motor driver"),
-                 HW(1, "text", "foam tape or zip ties")],
-             note="Spot shown is a suggestion: anywhere on the hole grid works. "
-                  "Use plugs (JST/Dupont) on every lead that goes to the walls or the LED ring.",
+             hw=[HW(1, "text", "MX1508 motor driver"), HW(1, "text", "foam tape or zip ties")],
+             note="The spot shown is a suggestion: anywhere on the hole grid works.",
              view=(40, -38),
              labels=[((-15, 60, PERF_Z + 40), "perfboard"), ((40, -12, DECK_TOP + 40), "MX1508")]),
-        Step(P, "wiring", "Wire it up",
-             ["Follow the wiring diagram (docs/wiring.md): USB-C jack, 1000 µF cap,",
-              "Nano, DFPlayer, motor driver, 3 Hall sensors (HIT = A0, BOTTOM = A1,",
-              "TOP = A2), LED ring on D6 through 330 Ω, speaker on SPK1/SPK2.",
-              "100 nF ceramic across the motor tabs."],
-             image="docs/images/wiring.png",
-             hw=[HW(1, "text", "1000 µF cap, 100 nF cap"), HW(1, "text", "330 Ω and 1 kΩ resistors"),
-                 HW(1, "text", "hookup wire, plugs")]),
+        Step(P, "sensor_wires", "Sensors, motor driver, speaker",
+             ["Each Hall sensor: VCC to +5 V, GND to GND, OUT to A0 (hit), A1 (lift",
+              "bottom) or A2 (lift top). MX1508: + to +5 V, - to GND, IN1 to D5, IN2 to",
+              "D9; motor wires to its MOTOR-A outputs, 100 nF across the motor tabs.",
+              "Speaker: its two wires to DFPlayer pins 6 and 8, either way round."],
+             image="images/assembly/manual/perfboard_7.png",
+             hw=[HW(1, "text", "100 nF ceramic capacitor"), HW(1, "text", "insulated hookup wire")],
+             note="These parts stay with the core, so solder them straight on. Full diagram: "
+                  "docs/wiring.md. Then continuity check again: +5 V to GND must NOT beep."),
         Step(P, "flash", "Flash and test BEFORE closing it up",
              ["Copy audio/sd to a FAT32 microSD card (folder 01 at the root) and put it",
               "in the DFPlayer. Flash firmware/mystery_block over the Nano's USB.",
@@ -566,7 +647,8 @@ def build_steps():
     walls = []
     for side, title, extra in (
             ("back", "Back wall", ["The back wall has two holes high up for wall mounting."]),
-            ("right", "Right wall", ["Plug the USB-C jack lead into the perfboard first."]),
+            ("right", "Right wall", ["The USB-C jack is already in it and wired: tuck the leads in,",
+                                     "don't pull them."]),
             ("front", "Front wall", []),
             ("left", "Left wall", ["The mitred corners close with a hairline V-groove."])):
         out = np.array(OUTWARD[side], float)
@@ -584,17 +666,6 @@ def build_steps():
                            "before tightening any of them."] + extra,
                           pcs, hw=[M3(8, 4, "button head")], view=view))
     steps += [
-        Step(P, "usb_jack", "USB-C jack in the right wall",
-             ["The right wall is the one with the round 12 mm hole. Jack in from the",
-              "outside, nut on the inside, finger tight plus a quarter turn."],
-             [Piece("right wall", wall("right"), YELLOW),
-              Piece("right glyph", wall_art("right")[0], GLYPH_C),
-              Piece("right shadow", wall_art("right")[1], BROWN),
-              Piece("jack", jack, NEW, (60, 0, 0)), Piece("jack nut", jack_nut, NEW, (-40, 0, 0))],
-             hw=[HW(1, "text", "USB-C panel jack + nut")],
-             bench=True, view=(20, 35),
-             labels=[((S / 2 + 75, -USB_JACK[0], USB_JACK[1] + 22), "jack (outside)"),
-                     ((S / 2 - 45, -USB_JACK[0], USB_JACK[1] + 22), "nut (inside)")]),
     ] + walls + [
         Step(P, "wall_caps", "Rivet caps",
              ["Press a rivet cap into each of the 16 rivet holes over the screw heads.",
@@ -912,7 +983,10 @@ def make_page(n, total, st, pic):
     # picture
     top = 360
     box_im = hw_box(st.hw) if st.hw else None
-    im = autocrop(Image.open(pic).convert("RGB"))
+    im = Image.open(pic).convert("RGB")
+    if Path(pic).name.startswith("perfboard_"):
+        im = im.crop((0, 127, im.width, 1345))   # board only: the step text replaces its captions
+    im = autocrop(im)
     text_h = 50 * len(wrap(" ".join(st.text), font(36), PW - 160, d)) + (200 if st.note else 0)
     avail_h = PH - 120 - text_h - 60 - top
     if box_im is not None:
@@ -1081,7 +1155,8 @@ def write_markdown(steps):
           "are actual size when printed at 100 % on US Letter).", "",
           "In every picture the part being added is **orange** and the red arrow shows how it",
           "goes in. **Front** = the side with the belt housing; left / right as seen from the front.",
-          "", "Regenerate with `python cad/manual.py` (about 5 minutes).", ""]
+          "", "Regenerate with `python tools/perfboard_diagram.py` (perfboard pictures) and then",
+          "`python cad/manual.py` (about 4 minutes).", ""]
     phase = None
     for k, st in enumerate(steps):
         if st.phase != phase:
