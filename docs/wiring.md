@@ -34,6 +34,8 @@
   the car must drive **down**. If it goes up instead (and the LEDs blink red
   after 5 s), swap the two motor wires or set `MOTOR_REVERSE 1`.
 * Don't power the LEDs at full white from USB: `LED_BRIGHTNESS` defaults to 80/255.
+* Power the jack with a **USB-A brick + USB-A to USB-C cable**. The 2-pin jack has
+  no CC resistors, so USB-C to USB-C chargers never switch on (you measure 0 V).
 * Unplug the block's USB-C supply before connecting the Nano's own USB port to
   a computer for programming. Two 5 V supplies fighting each other is the one
   way to damage things here.

@@ -25,7 +25,7 @@ softly) the block is hit.
 | 1 | Capacitor | 100 nF ceramic, soldered across the motor terminals (noise) | kit | [search](https://www.amazon.com/s?k=ceramic+capacitor+assortment) |
 | 1 | WS2812B LED ring | **24 LEDs, ~66 mm OD / ~52 mm ID** (Adafruit #1586 or clone) | $8-15 | [search](https://www.amazon.com/s?k=ws2812b+24+led+ring) |
 | 1 | USB-C power jack | **2-pin "power only" USB-C female, panel mount, M12 thread with nut**, pre-wired | $8 / 5 | [search](https://www.amazon.com/s?k=usb+c+panel+mount+waterproof+2+pin+power+socket+nut) |
-| 1 | 5 V USB-C power adapter | ≥ 2 A + USB-C cable ≥ 2 m (you probably own one) | $0-10 | any |
+| 1 | 5 V USB-A power brick + **USB-A to USB-C** cable | ≥ 2 A brick, cable ≥ 2 m (you probably own both). **Must be USB-A to C:** the 2-pin jack has no CC resistors, so a USB-C to USB-C charger never turns its 5 V on | $0-10 | any |
 | 1 | Protoboard | 5×7 cm double-sided perfboard | $8 / kit | [search](https://www.amazon.com/s?k=5x7+double+sided+perfboard) |
 | 1 | Capacitor | 1000 µF, ≥ 6.3 V electrolytic (LED supply) | kit | [search](https://www.amazon.com/s?k=electrolytic+capacitor+assortment) |
 | 1 | Resistor | 1 kΩ (DFPlayer RX line) | kit | any |

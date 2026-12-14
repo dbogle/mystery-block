@@ -699,13 +699,16 @@ def build_steps():
         Step(P, "flash", "Flash and test BEFORE closing it up",
              ["Copy audio/sd to a FAT32 microSD card (folder 01 at the root) and put it",
               "in the DFPlayer. Flash firmware/mystery_block over the Nano's USB.",
-              "Power from the USB-C jack: chime, ring shimmer, car drives DOWN.",
+              "Power the USB-C jack from a USB-A brick + A-to-C cable: chime, ring",
+              "shimmer, car drives DOWN.",
               "Send f in the Serial Monitor (115200): the car rises, waits, comes down.",
               "Wave a magnet under the HIT sensor: coin sound + lift."],
-             hw=[HW(1, "text", "microSD card, 1-32 GB"), HW(1, "text", "USB cable for the Nano")],
+             hw=[HW(1, "text", "microSD card, 1-32 GB"), HW(1, "text", "USB cable for the Nano"),
+                 HW(1, "text", "USB-A brick + USB-A to USB-C cable")],
              note="The hopper closes the electronics bay. Once it is on you can't reach the "
                   "Nano or the SD card without taking a wall off, so test everything now. "
-                  "Never plug in the Nano's USB and the USB-C jack at the same time.",
+                  "Never plug in the Nano's USB and the USB-C jack at the same time. "
+                  "Use a USB-A to USB-C cable: a USB-C to USB-C charger gives 0 V on this jack.",
              view=(40, -38), image_from="boards"),
     ]
 
@@ -828,7 +831,7 @@ def build_steps():
              ["Head height. Mark the two holes in the back wall (56 mm apart, 143 mm",
               "above the bottom), drill and fit anchors. Lid off, capsules out, and",
               "drive the two screws from inside with a stubby screwdriver. Run the",
-              "USB-C cable down from the right side."],
+              "USB-A to USB-C cable down from the right side."],
              hw=[HW(2, "text", "#8 / 4 mm wood screw + wall anchor")],
              view=(20, 120), lift=0.0,
              labels=[((0, S / 2 + 10, 143 + 28), "2 mount holes")]),

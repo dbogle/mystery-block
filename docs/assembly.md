@@ -141,7 +141,8 @@ Do this with the core **upside down** (resting on the column tops).
 1. Copy the **contents** of [`audio/sd`](../audio/sd) to a FAT32 microSD card
    (you should see a folder `01` in the root). Insert it in the DFPlayer.
 2. Flash [`firmware/mystery_block`](../firmware) (see [firmware/README](../firmware/README.md)).
-3. Plug in USB-C. You should hear the start-up chime and see the ring shimmer.
+3. Plug a **USB-A to USB-C** cable from a USB-A brick into the jack (a
+   USB-C to USB-C charger gives 0 V on this power-only jack). You should hear the start-up chime and see the ring shimmer.
 4. The car drives down to its loading position (if it isn't there already).
 5. Bonk the panel: coin sound + gold flash + the capsule rises out of the lid.
    Every 10th hit: bonus.
