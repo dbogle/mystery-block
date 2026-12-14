@@ -326,11 +326,11 @@ Each sensor: red (VCC) onto the +5 V rail, black (GND) onto the GND rail, yellow
 
 ![](../images/assembly/manual/31_boards.png)
 
-**You need:** 1× microSD card, 1-32 GB, 1× USB cable for the Nano
+**You need:** 1× microSD card, 1-32 GB, 1× USB cable for the Nano, 1× USB-A brick + USB-A to USB-C cable
 
-Copy audio/sd to a FAT32 microSD card (folder 01 at the root) and put it in the DFPlayer. Flash firmware/mystery_block over the Nano's USB. Power from the USB-C jack: chime, ring shimmer, car drives DOWN. Send f in the Serial Monitor (115200): the car rises, waits, comes down. Wave a magnet under the HIT sensor: coin sound + lift.
+Copy audio/sd to a FAT32 microSD card (folder 01 at the root) and put it in the DFPlayer. Flash firmware/mystery_block over the Nano's USB. Power the USB-C jack from a USB-A brick + A-to-C cable: chime, ring shimmer, car drives DOWN. Send f in the Serial Monitor (115200): the car rises, waits, comes down. Wave a magnet under the HIT sensor: coin sound + lift.
 
-> ⚠️ The hopper closes the electronics bay. Once it is on you can't reach the Nano or the SD card without taking a wall off, so test everything now. Never plug in the Nano's USB and the USB-C jack at the same time.
+> ⚠️ The hopper closes the electronics bay. Once it is on you can't reach the Nano or the SD card without taking a wall off, so test everything now. Never plug in the Nano's USB and the USB-C jack at the same time. Use a USB-A to USB-C cable: a USB-C to USB-C charger gives 0 V on this jack.
 
 ## Hopper and light
 
@@ -456,4 +456,4 @@ Lid off, pour in 15-19 capsules (32 mm), lid back on. Hold the block up and tap 
 
 **You need:** 2× #8 / 4 mm wood screw + wall anchor
 
-Head height. Mark the two holes in the back wall (56 mm apart, 143 mm above the bottom), drill and fit anchors. Lid off, capsules out, and drive the two screws from inside with a stubby screwdriver. Run the USB-C cable down from the right side.
+Head height. Mark the two holes in the back wall (56 mm apart, 143 mm above the bottom), drill and fit anchors. Lid off, capsules out, and drive the two screws from inside with a stubby screwdriver. Run the USB-A to USB-C cable down from the right side.
