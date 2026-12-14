@@ -184,6 +184,56 @@ def collar():
     return Pos(0, 0, LED_COLLAR_Z) * m.make_led_collar()
 
 
+def wire_tube(points, r=1.5):
+    """A wire (bundle) through world points, as round segments."""
+    from build123d import Plane, Solid, Sphere
+    pts = [np.array(p, float) for p in points]
+    out = None
+    for a, b in zip(pts[:-1], pts[1:]):
+        v = b - a
+        L = float(np.linalg.norm(v))
+        if L < 1e-6:
+            continue
+        seg = Solid.make_cylinder(r, L, Plane(origin=tuple(a), z_dir=tuple(v / L)))
+        out = seg if out is None else out + seg
+    for p in pts[1:-1]:
+        out = out + Pos(*p) * Sphere(r)
+    return out
+
+
+SX = HOUSING_HX + 1.2          # lift sensors' legs (x)
+SY = STRAND_Y - 2.2            # lift sensors (y)
+NX = HOUSING_HX + 3.0          # down the hopper notch
+
+
+def route_hit():
+    hx, hy = HALL_XY
+    return [(hx, hy + 4.5, DECK_TOP + 6), (hx, hy + 4.5, DECK_TOP + 12), (35.0, hy + 8, PERF_Z + 5)]
+
+
+def route_bottom():
+    z = ARM_MIN + 15
+    return [(SX, SY, z), (NX + 1, SY, z + 2), (NX + 1, SY, DECK_TOP + 12), (NX + 1, -31, DECK_TOP + 8),
+            (23, -25, DECK_TOP + 6), (24, -5, DECK_TOP + 6), (24, 26, PERF_Z + 4)]
+
+
+def route_top():
+    z = ARM_MAX + 15
+    return [(SX, SY, z), (NX, SY, z + 2), (NX, SY, DECK_TOP + 14), (NX + 2.5, -30, DECK_TOP + 10),
+            (25.5, -24, DECK_TOP + 8), (26.5, -5, DECK_TOP + 8), (26.5, 26, PERF_Z + 6)]
+
+
+def hopper_notch_fill():
+    """Material the notch takes out of an older hopper print."""
+    orig = m.sensor_notch
+    m.sensor_notch = lambda: m.box(900, 901, 900, 901, 900, 901)
+    try:
+        old = m.make_hopper()
+    finally:
+        m.sensor_notch = orig
+    return old & m.sensor_notch()
+
+
 def blocks():
     """Two blocks (books...) under the deck, set in from the edges."""
     return m.box(-67, -47, -45, 45, -2.0, DECK_BOT) + m.box(47, 67, -45, 45, -2.0, DECK_BOT)
@@ -376,15 +426,32 @@ def build_steps():
              hw=[HW(1, "magnet", "6×3 mm magnet"), HW(1, "text", "CA glue")],
              bench=True, view=(35, -38),
              labels=[((HALL_XY[0], HALL_XY[1], 60), "magnet")]),
+        Step(P, "hall_pins", "Hall sensors: which leg is which",
+             ["There are three SS49E Hall sensors: HIT (under the deck), lift BOTTOM",
+              "and lift TOP. Hold one with the flat printed face toward you, legs down:",
+              "left leg VCC, middle GND, right OUT. Give each the same colours:",
+              "red = VCC, black = GND, yellow (or any other) = OUT."],
+             image="images/assembly/manual/hall_1.png",
+             hw=[HW(3, "sensor", "SS49E Hall sensor")]),
+        Step(P, "hall_leads", "Solder leads onto the Hall sensors",
+             ["Do this now, before they are glued in. Three wires per sensor: about",
+              "15 cm for HIT, 20 cm for BOTTOM, 30 cm for TOP. Heat-shrink on the wire",
+              "first, then solder each wire to its leg about 5 mm from the body and",
+              "shrink it over the joint. Tape-label each bundle HIT / BOTTOM / TOP."],
+             image="images/assembly/manual/hall_2.png",
+             hw=[HW(9, "text", "hookup wire (3 red, 3 black, 3 yellow)"),
+                 HW(9, "text", "heat-shrink, ~1.5 cm, 1.5-2 mm"), HW(1, "text", "solder + iron")],
+             note="The legs are only 1.3 mm apart: the heat-shrink is what stops them touching. "
+                  "No heat-shrink? Wrap each joint in a thin strip of electrical tape."),
     ]
 
     P = "Chassis: sensor and speaker"
     steps += [
         Step(P, "hit_sensor", "Hit sensor under the deck",
-             ["Chassis upside down. Lay an SS49E flat in the small pocket next to the",
-              "hole, branded face toward you (it faces the hit panel), and bend its",
-              "legs so they go through the hole to the top. A dab of hot glue.",
-              "Label its leads HIT."],
+             ["Chassis upside down. Feed the HIT sensor's three wires through the small",
+              "hole next to the pocket, then lay the sensor flat in the pocket, printed",
+              "face toward you (it faces the hit panel), legs bent into the hole.",
+              "A dab of hot glue. The wires come out on top, next to the perfboard spot."],
              [Piece("hit sensor", hit_sensor(), NEW, (0, 0, -25), final=DARK)],
              hw=[HW(1, "sensor", "SS49E Hall sensor"), HW(1, "text", "hot glue")],
              flip=True, view=(40, -60), focus=(-10, 75, -10, 75, DECK_BOT - 5, DECK_TOP + 5),
@@ -442,8 +509,8 @@ def build_steps():
         Step(P, "lift_sensors", "Lift sensors into the belt housing",
              ["On the table. The two pockets on the RIGHT wall of the housing take one",
               "SS49E each, slid in from above: legs UP, flat printed face against the",
-              "housing. Lower = BOTTOM sensor, upper = TOP sensor. A dab of glue each,",
-              "and label the leads now."],
+              "housing. Lower = BOTTOM sensor, upper = TOP sensor (check the labels).",
+              "A dab of glue each. Bend the wires out to the right and let them hang down."],
              [Piece("housing", m.make_housing(), GREY),
               Piece("bottom sensor", la.ss49e(ARM_MIN), NEW, (0, 0, 22)),
               Piece("top sensor", la.ss49e(ARM_MAX), NEW, (0, 0, 22))],
@@ -597,15 +664,38 @@ def build_steps():
              note="The spot shown is a suggestion: anywhere on the hole grid works.",
              view=(40, -38),
              labels=[((-15, 60, PERF_Z + 40), "perfboard"), ((40, -12, DECK_TOP + 40), "MX1508")]),
-        Step(P, "sensor_wires", "Sensors, motor driver, speaker",
-             ["Each Hall sensor: VCC to +5 V, GND to GND, OUT to A0 (hit), A1 (lift",
-              "bottom) or A2 (lift top). MX1508: + to +5 V, - to GND, IN1 to D5, IN2 to",
-              "D9; motor wires to its MOTOR-A outputs, 100 nF across the motor tabs.",
+        Step(P, "sensor_route", "Route the Hall sensor wires",
+             ["HIT: already up through its hole, right beside the perfboard. BOTTOM and",
+              "TOP: run both bundles straight down the right side of the housing, past",
+              "the motor, then across the deck to the perfboard. A dab of hot glue",
+              "every few cm keeps them flat and away from the belt and the car."],
+             [Piece("wire hit", wire_tube(route_hit()), (0.85, 0.25, 0.65), final=(0.85, 0.25, 0.65)),
+              Piece("wire bottom", wire_tube(route_bottom()), (0.25, 0.47, 0.86), final=(0.25, 0.47, 0.86)),
+              Piece("wire top", wire_tube(route_top()), (0.08, 0.63, 0.63), final=(0.08, 0.63, 0.63))],
+             hw=[HW(1, "text", "hot glue")],
+             note="The TOP sensor's wires must hug the housing: the hopper has a notch right there "
+                  "that they run down through once it is on. Nothing may touch the belt.",
+             view=(18, -35), hide=("blocks",),
+             labels=[((SX + 30, SY, ARM_MAX + 18), "TOP"), ((SX + 30, SY, ARM_MIN + 20), "BOTTOM"),
+                     ((HALL_XY[0] + 20, HALL_XY[1] + 4, DECK_TOP + 30), "HIT"),
+                     ((10, 50, PERF_Z + 30), "perfboard")]),
+        Step(P, "sensor_solder", "Hall sensor wires onto the perfboard",
+             ["Each sensor: red (VCC) onto the +5 V rail, black (GND) onto the GND rail,",
+              "yellow (OUT) to its Nano pin: HIT to A0, BOTTOM to A1, TOP to A2.",
               "Speaker: its two wires to DFPlayer pins 6 and 8, either way round."],
              image="images/assembly/manual/perfboard_7.png",
-             hw=[HW(1, "text", "100 nF ceramic capacitor"), HW(1, "text", "insulated hookup wire")],
-             note="These parts stay with the core, so solder them straight on. Full diagram: "
-                  "docs/wiring.md. Then continuity check again: +5 V to GND must NOT beep."),
+             hw=[HW(1, "text", "solder + iron")],
+             note="Mixed up BOTTOM and TOP? The car will stop at the wrong end. Swap the two "
+                  "yellow wires (A1/A2)."),
+        Step(P, "motor_driver", "Motor driver (MX1508)",
+             ["+ to the +5 V rail, − to the GND rail. IN1 to Nano D5, IN2 to Nano D9.",
+              "The motor's two wires go in the two MOTOR-A holes, either way round.",
+              "IN3, IN4 and MOTOR-B stay empty. Solder the 100 nF capacitor across the",
+              "motor's own two tabs."],
+             image="images/assembly/manual/mx1508.png",
+             hw=[HW(1, "text", "100 nF ceramic capacitor"), HW(6, "text", "insulated hookup wire")],
+             note="Some MX1508 boards print OUT1/OUT2 instead of MOTOR-A: same thing. Then "
+                  "continuity check again: +5 V to GND must NOT beep."),
         Step(P, "flash", "Flash and test BEFORE closing it up",
              ["Copy audio/sd to a FAT32 microSD card (folder 01 at the root) and put it",
               "in the DFPlayer. Flash firmware/mystery_block over the Nano's USB.",
@@ -621,12 +711,25 @@ def build_steps():
 
     P = "Hopper and light"
     steps += [
+        Step(P, "hopper_notch", "Check the notch beside the housing",
+             ["Hoppers printed before Dec 14 don't have this notch, and won't go down past",
+              "the TOP sensor without it. Cut it out: on the RIGHT edge of the slot the",
+              "housing goes through, front end, 5 mm wide x 8 mm long, the full height.",
+              "Drill a few 3-4 mm holes in a row, then clean up with a knife and file."],
+             [Piece("hopper new", hopper, PINK),
+              Piece("notch", hopper_notch_fill(), NEW, (0, 0, 0))],
+             hw=[HW(1, "text", "drill 3-4 mm, hobby knife, small file")],
+             note="New hopper prints (stl/hopper.stl from now on) already have it. The TOP "
+                  "sensor's wires run down through this notch.",
+             bench=True, view=(62, 70), focus=(-20, 35, -66, -18, SLAB_BOT, 112),
+             labels=[((NX + 6, SY - 4, 112), "cut this out (orange)"),
+                     ((0, -50, 122), "housing slot")]),
         Step(P, "hopper", "Hopper over the tube",
              ["Thread the LED-ring lead (plug end first) up through the round wire hole",
               "at the front-right of the hopper floor. Lower the hopper over the tube",
-              "and housing: the rib on the tube goes in the slot, the housing through",
-              "its cutout, the four corner pegs into the holes underneath. It rests",
-              "there; the walls clamp it."],
+              "and housing: rib in the slot, housing through its cutout, the TOP",
+              "sensor's wires sliding into the notch, the four corner pegs into the",
+              "holes underneath. It rests there; the walls clamp it."],
              [Piece("hopper", hopper + m3_inserts(RIVET_Z[1]) + hopper_magnets(), NEW, (0, 0, 90), final=PINK)],
              note="The wire hole is 8 mm: a Dupont plug goes through, a JST-XH plug may not.",
              view=(24, -38)),

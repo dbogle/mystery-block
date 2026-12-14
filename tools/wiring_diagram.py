@@ -101,9 +101,9 @@ for k, p in toph.items():
     pin(*p, k, "in-right")
 
 MX, MY = 720, 620
-box(MX, MY, 190, 180, "MX1508 driver", "or DRV8833 (IN1/IN2)", "#f6eefb")
-drv = {"IN1": (MX, MY + 70), "IN2": (MX, MY + 98), "VCC": (MX, MY + 128), "GND": (MX, MY + 156),
-       "OUT1": (MX + 190, MY + 80), "OUT2": (MX + 190, MY + 130)}
+box(MX, MY, 190, 180, "MX1508 driver", "HW-354 board labels", "#f6eefb")
+drv = {"IN1": (MX, MY + 70), "IN2": (MX, MY + 98), "+": (MX, MY + 128), "−": (MX, MY + 156),
+       "MOTOR-A": (MX + 190, MY + 80), "MOTOR-A ": (MX + 190, MY + 130)}
 for k, p in drv.items():
     pin(*p, k, "in-left" if p[0] == MX else "in-right")
 
@@ -112,14 +112,14 @@ mx_, my_ = 1010, MY + 105
 svg.append(f'<rect x="{mx_ - 30}" y="{my_ - 40}" width="60" height="80" rx="8" fill="#dde" stroke="#334" stroke-width="2"/>')
 svg.append(f'<text x="{mx_}" y="{my_ + 5}" text-anchor="middle" font-size="16" font-weight="bold" fill="#223">M</text>')
 svg.append(f'<text x="{mx_}" y="{my_ + 60}" text-anchor="middle" font-size="12" fill="#223">N20 gear motor</text>')
-wire([drv["OUT1"], (mx_ - 30, drv["OUT1"][1])], PUR)
-wire([drv["OUT2"], (mx_ - 30, drv["OUT2"][1])], PUR)
+wire([drv["MOTOR-A"], (mx_ - 30, drv["MOTOR-A"][1])], PUR)
+wire([drv["MOTOR-A "], (mx_ - 30, drv["MOTOR-A "][1])], PUR)
 cx_ = 945
-svg.append(f'<line x1="{cx_}" y1="{drv["OUT1"][1]}" x2="{cx_}" y2="{my_ - 4}" stroke="#334" stroke-width="2"/>')
+svg.append(f'<line x1="{cx_}" y1="{drv["MOTOR-A"][1]}" x2="{cx_}" y2="{my_ - 4}" stroke="#334" stroke-width="2"/>')
 svg.append(f'<line x1="{cx_ - 10}" y1="{my_ - 4}" x2="{cx_ + 10}" y2="{my_ - 4}" stroke="#334" stroke-width="3"/>')
 svg.append(f'<line x1="{cx_ - 10}" y1="{my_ + 4}" x2="{cx_ + 10}" y2="{my_ + 4}" stroke="#334" stroke-width="3"/>')
-svg.append(f'<line x1="{cx_}" y1="{my_ + 4}" x2="{cx_}" y2="{drv["OUT2"][1]}" stroke="#334" stroke-width="2"/>')
-for yy in (drv["OUT1"][1], drv["OUT2"][1]):
+svg.append(f'<line x1="{cx_}" y1="{my_ + 4}" x2="{cx_}" y2="{drv["MOTOR-A "][1]}" stroke="#334" stroke-width="2"/>')
+for yy in (drv["MOTOR-A"][1], drv["MOTOR-A "][1]):
     svg.append(f'<circle cx="{cx_}" cy="{yy}" r="4" fill="#334"/>')
 svg.append(f'<text x="{cx_ + 14}" y="{my_ + 4}" font-size="11" fill="#223">100 nF</text>')
 
@@ -160,8 +160,8 @@ wire([(RAIL5, hall["VCC"][1]), (RAIL5, camh["VCC"][1]), camh["VCC"]], RED)
 wire([(RAILG, hall["GND"][1]), (RAILG, camh["GND"][1]), camh["GND"]], BLK)
 wire([(RAIL5, camh["VCC"][1]), (RAIL5, toph["VCC"][1]), toph["VCC"]], RED)
 wire([(RAILG, camh["GND"][1]), (RAILG, toph["GND"][1]), toph["GND"]], BLK)
-wire([(RAIL5, camh["VCC"][1]), (RAIL5, 830), (700, 830), (700, drv["VCC"][1]), drv["VCC"]], RED, "+5 V → VM", at=1)
-wire([(RAILG, camh["GND"][1]), (RAILG, 850), (708, 850), (708, drv["GND"][1]), drv["GND"]], BLK)
+wire([(RAIL5, camh["VCC"][1]), (RAIL5, 830), (700, 830), (700, drv["+"][1]), drv["+"]], RED, "+5 V → VM", at=1)
+wire([(RAILG, camh["GND"][1]), (RAILG, 850), (708, 850), (708, drv["−"][1]), drv["−"]], BLK)
 for x, y, c in ((RAIL5, hall["VCC"][1], RED), (RAILG, hall["GND"][1], BLK),
                 (RAIL5, camh["VCC"][1], RED), (RAILG, camh["GND"][1], BLK),
                 (RAIL5, toph["VCC"][1], RED), (RAILG, toph["GND"][1], BLK)):

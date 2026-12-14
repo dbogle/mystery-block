@@ -150,6 +150,18 @@ def test_lift_sensors_line_up_with_the_magnet():
     assert bx - 5.5 < 6.0  # magnet face to sensor face, SS49E range
 
 
+def test_hopper_goes_down_over_the_housing_and_sensor_seats():
+    """The hopper is lowered straight down over the finished lift, so nothing
+    on the housing (incl. the lift-sensor seats on its +X wall) may sit in the
+    hopper's vertical path. Extrude the housing up and down and check."""
+    hb = m.make_housing().bounding_box()
+    hopper = m.make_hopper()
+    # the sensor seats' outline, swept over the full height
+    seats = m.box(HOUSING_HX - 0.01, HOUSING_HX + 2.6, STRAND_Y - 6.0, STRAND_Y + 1.4, 0, S)
+    assert overlap(hopper, seats) < TOL
+    assert overlap(hopper, m.box(-HOUSING_HX, HOUSING_HX, hb.min.Y, hb.max.Y, 0, S)) < TOL
+
+
 def test_hit_panel_full_stroke_is_free():
     up = m.assembly(panel_lift=STROKE, with_balls=False)
     panel = [s for n, s, *_ in up if n == "hit_panel"][0]

@@ -89,19 +89,19 @@
 <text x="220" y="822" text-anchor="end" font-size="13" fill="#223">OUT</text>
 <rect x="720" y="620" width="190" height="180" rx="10" fill="#f6eefb" stroke="#334" stroke-width="2"/>
 <text x="815.0" y="646" text-anchor="middle" font-size="17" font-weight="bold" fill="#223">MX1508 driver</text>
-<text x="815.0" y="666" text-anchor="middle" font-size="12" fill="#556">or DRV8833 (IN1/IN2)</text>
+<text x="815.0" y="666" text-anchor="middle" font-size="12" fill="#556">HW-354 board labels</text>
 <circle cx="720" cy="690" r="4.5" fill="#334"/>
 <text x="730" y="694" text-anchor="start" font-size="13" fill="#223">IN1</text>
 <circle cx="720" cy="718" r="4.5" fill="#334"/>
 <text x="730" y="722" text-anchor="start" font-size="13" fill="#223">IN2</text>
 <circle cx="720" cy="748" r="4.5" fill="#334"/>
-<text x="730" y="752" text-anchor="start" font-size="13" fill="#223">VCC</text>
+<text x="730" y="752" text-anchor="start" font-size="13" fill="#223">+</text>
 <circle cx="720" cy="776" r="4.5" fill="#334"/>
-<text x="730" y="780" text-anchor="start" font-size="13" fill="#223">GND</text>
+<text x="730" y="780" text-anchor="start" font-size="13" fill="#223">−</text>
 <circle cx="910" cy="700" r="4.5" fill="#334"/>
-<text x="900" y="704" text-anchor="end" font-size="13" fill="#223">OUT1</text>
+<text x="900" y="704" text-anchor="end" font-size="13" fill="#223">MOTOR-A</text>
 <circle cx="910" cy="750" r="4.5" fill="#334"/>
-<text x="900" y="754" text-anchor="end" font-size="13" fill="#223">OUT2</text>
+<text x="900" y="754" text-anchor="end" font-size="13" fill="#223">MOTOR-A </text>
 <rect x="980" y="685" width="60" height="80" rx="8" fill="#dde" stroke="#334" stroke-width="2"/>
 <text x="1010" y="730" text-anchor="middle" font-size="16" font-weight="bold" fill="#223">M</text>
 <text x="1010" y="785" text-anchor="middle" font-size="12" fill="#223">N20 gear motor</text>

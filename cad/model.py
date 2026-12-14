@@ -378,6 +378,12 @@ def floor_height(x, y):
     return Z_C + TAN_SLOPE * sqrt((x - PORT[0]) ** 2 + (y - PORT[1]) ** 2)
 
 
+def sensor_notch():
+    x0 = HOUSING_HX - 0.1
+    return box(x0, HOUSING_HX + SENSOR_NOTCH_X, STRAND_Y - 6.0 - SENSOR_NOTCH_CLEAR,
+               STRAND_Y + 1.4 + SENSOR_NOTCH_CLEAR, SLAB_BOT - 1, COL_TOP + 1)
+
+
 def make_hopper():
     top = COL_TOP
     slab = box(-HALF, HALF, -HALF, HALF, SLAB_BOT, top)
@@ -421,6 +427,10 @@ def make_hopper():
         slab = slab - Pos(-HALF + L / 2 - 0.5, u, z) * Rot(0, 90, 0) * Cylinder(r, L + 1)
     for x, y in corners(MAGNET_XY):
         slab = slab - cyl(MAGNET_D / 2, top - MAGNET_H, top + 1, x, y)
+    # notch beside the belt housing (+X side): clears the two lift-sensor
+    # seats as the hopper goes down over the housing, and is the channel the
+    # top sensor's wires run down into the electronics bay
+    slab = slab - sensor_notch()
     # wire channel for the LED ring, down into the electronics bay
     slab = slab - cyl(4.0, SLAB_BOT - 1, top + 1, 56.0, -30.0)
     return slab
