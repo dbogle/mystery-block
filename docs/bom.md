@@ -39,7 +39,6 @@ softly) the block is hit.
 | 16 | Heat-set inserts | **M3**, short (≈ 4-5.7 mm long, ≈ 4.5 mm OD). Holes are 4.0 mm | $10 / kit | [search](https://www.amazon.com/s?k=m3+heat+set+inserts+kit) |
 | 4 | Heat-set inserts | **M4** (≈ 5.6-6 mm OD, ≤ 8 mm long). Holes are 5.6 mm | (same kit) | ↑ get a kit with M3 + M4 |
 | 16 | Screws | **M3 × 8 button head** (ISO 7380) | $8 / kit | [search](https://www.amazon.com/s?k=m3+button+head+screw+assortment) |
-| 1 | Screw | **M3 × 8** (same as above): belt clamp pinch screw, self-taps in **from the left**. Longer hits the magnet | (same kit) | ↑ so 17 in total |
 | 2 | Screws | **M3 × 14** (12-16 work): belt housing to deck, from underneath through the 10 mm deck | (same kit) | ↑ get a kit with 8-30 mm lengths |
 | 1 | Screw | **M3 × 25** socket head (idler axle) | (same kit) | ↑ |
 | 1 | Nut | **M3 nyloc** (idler axle) | (same kit) | ↑ |

@@ -82,6 +82,19 @@ BELT_W, BELT_T = 6.0, 1.4
 STRAND_Y = -39.5        # inner belt strand (the arm clamps it), outside the LED ring
 BELT_Y = STRAND_Y - PULLEY_PD / 2     # pulley + idler axes (along X)
 CLAMP_H = 8.0           # belt clamp on the end of the car arm
+# Belt clamp, no screw: the belt ends slide in SIDEWAYS from the left (-X)
+# into a toothed seat. Printed ridges sit in the belt's tooth gaps, so the
+# belt can't slip along Z, and the seat is only BELT_SEAT_CLEAR wider than the
+# belt, so it can't jump the ridges. The housing's left wall keeps it in.
+BELT_PITCH = 2.0        # GT2
+BELT_RIDGE_H = 0.7      # printed ridge height (GT2 tooth is 0.75 deep)
+BELT_SEAT_CLEAR = 0.2   # seat width - belt thickness (Y)
+CLAMP_X0 = -5.5         # open (entry) face of the clamp's back (arm) side
+CLAMP_JAW_X0 = -7.0     # the toothed jaw reaches further left, near the housing wall
+CLAMP_X1 = 5.5          # back of the clamp: <= the housing's +-6 assembly slot
+CLAMP_FRONT_Y = STRAND_Y - 4.5   # front (-Y) face of the toothed jaw
+MAGNET_FACE_X = 6.9     # lift magnet face (+X), in an ear on the jaw
+MAGNET_Y = STRAND_Y - 2.2
 CLAMP_WEB_Y = STRAND_Y - 2.0   # the web under the arm meets the clamp bottom here
 CLAMP_WEB_ANGLE = 38.0         # web underside, degrees above horizontal (52 deg overhang)
 MOTOR_Z = DECK_TOP + 2.5              # motor shaft; motor + pulley sit in a deck pocket
@@ -99,7 +112,6 @@ MOTOR_X0 = 10.0                 # gearbox face (the pulley hub is in front of it
 HOLD_S = 8.0                    # seconds the capsule waits on top
 # Lift hardware (bought). Checked by test_design.py against the printed parts.
 HOUSING_SCREW_L = 14.0  # M3 from under the deck into the housing foot (12-16 work)
-PINCH_SCREW_L = 8.0     # M3 belt pinch screw, from the LEFT (-X); longer hits the magnet
 IDLER_SCREW_L = 25.0    # M3 idler axle, head left, nyloc right
 BUTTON_HEAD_H = 1.65    # ISO 7380 M3
 NYLOC_H = 4.0

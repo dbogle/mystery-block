@@ -21,7 +21,7 @@ layers, 3 walls, 15 % gyroid infill, **no supports**.
 <!-- plates:start -->
 | # | Plate | File | AMS slot | ≈ g | ≈ time | When |
 |---:|---|---|---|---:|---:|---|
-| 1 | Lift test: car, housing, tube | [`3mf/plates/01_lift.3mf`](../3mf/plates/01_lift.3mf) | 4 Grey | 78 | 6 h 00 | First. Lift bench test |
+| 1 | Lift test: car, housing, tube | [`3mf/plates/01_lift.3mf`](../3mf/plates/01_lift.3mf) | 4 Grey | 79 | 6 h 00 | First. Lift bench test |
 | 2 | Chassis + sleeves + LED collar | [`3mf/plates/02_chassis.3mf`](../3mf/plates/02_chassis.3mf) | 4 Grey | 156 | 7 h 30 | Second (overnight). Lift bench test |
 | 3 | Hopper | [`3mf/plates/03_hopper.3mf`](../3mf/plates/03_hopper.3mf) | Pink (in slot 4) | 164 | 8 h 00 | Third (overnight) |
 | 4 | Hit panel | [`3mf/plates/04_hit_panel.3mf`](../3mf/plates/04_hit_panel.3mf) | 1 Yellow PETG | 88 | 3 h 30 | Shell |

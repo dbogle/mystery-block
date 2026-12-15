@@ -359,7 +359,6 @@ def build_steps():
     idler = pulleys & m.box(-20, 20, -80, 0, MOTOR_Z + 15, S)
     hs = m.housing_screw_points()
     housing_screws = m.fuse([la.screw_up(x, y, DECK_BOT, HOUSING_SCREW_L) for x, y in hs])
-    pinch = la.screw_x(-5.5, STRAND_Y + 1.6, ZA, PINCH_SCREW_L, direction=1)
     axle = la.screw_x(-HOUSING_HX, BELT_Y, AXLE_Z, IDLER_SCREW_L, direction=1)
     nut = la.nyloc_x(HOUSING_HX + NYLOC_H / 2, BELT_Y, AXLE_Z)
     sensors = la.ss49e(ARM_MIN) + la.ss49e(ARM_MAX)
@@ -529,20 +528,18 @@ def build_steps():
               "to the RIGHT. Slide it down over the car into the round socket."],
              [Piece("tube", m.make_tube(), TUBE, (0, 0, 120), final=TUBE)],
              view=(24, -38), hide=("blocks",)),
-        Step(P, "belt", "Belt and pinch screw",
-             ["Cut the belt to 123 teeth (246 mm). Teeth toward the pulley, feed one",
-              "end under the pulley and up into the clamp slot from BELOW, until you",
-              "see it in the screw hole. The other end goes into the slot from ABOVE",
-              "until it touches the first. Screw the M3×8 in from the LEFT until it",
-              "pinches both ends (it cuts its own thread)."],
-             [Piece("belt", belt, BELT, final=BELT),
-              Piece("pinch screw", pinch, NEW, (-25, 0, 0), final=METAL)],
-             hw=[M3(8, 1, "button head"), HW(1, "text", "GT2 belt, 123 teeth (246 mm)")],
-             note="Do this before the housing: the screw is out of reach once it is on. "
-                  "Longer than M3×8 hits the magnet.",
-             view=(18, -125), hide=("blocks",), focus=(-45, 25, -60, -15, 25, 160),
-             labels=[((-34, STRAND_Y + 1.6, ZA + 10), "M3×8"),
-                     ((0, BELT_Y - 20, IDLER_Z - 25), "belt loop stands up")]),
+        Step(P, "belt", "Belt into the clamp (no screw)",
+             ["Cut the belt to 123 teeth (246 mm). Lift the car about 3 cm by its arm.",
+              "Teeth to the FRONT, slide one end into the clamp from the LEFT, in the",
+              "lower half, belt hanging down, until it stops against the far side.",
+              "Feed the free end down past the pulley on the car side, under the pulley",
+              "and up the front. Loop it over the top and slide that end into the upper",
+              "half from the LEFT until it meets the first. Lower the car."],
+             [Piece("belt", belt, BELT, final=BELT)],
+             hw=[HW(1, "text", "GT2 belt, 123 teeth (246 mm)")],
+             note="The ridges in the clamp sit in the belt's teeth, so it can't slip. "
+                  "Push each end all the way in: the belt edge touches the closed side.",
+             image="images/assembly/manual/19_belt_clamp.png"),
         Step(P, "housing", "Belt housing and its 2 screws",
              ["Lower the housing straight down, foot tab to the FRONT, belt loop out",
               "of the opening at the top and the arm inside. The notch in the right",
@@ -873,7 +870,7 @@ def scenes(steps):
             for name, (t, c) in installed.items():
                 if name in st.hide:
                     continue
-                if st.lift and name in ("car", "pinch screw"):
+                if st.lift and name == "car":
                     t = t + np.array([0, 0, st.lift])
                 items.append((t, c))
         for p in st.pieces:
@@ -1196,7 +1193,7 @@ def hardware_page(steps):
     rows = [
         (HW(16, "insert", "M3 heat-set insert", (4.5, 5.0)), "chassis edges 8, hopper 8"),
         (HW(4, "insert", "M4 heat-set insert", (6.0, 7.0)), "under the deck"),
-        (HW(17, "screw", "M3×8 button head", (3, 8)), "walls 16, belt pinch 1"),
+        (HW(16, "screw", "M3×8 button head", (3, 8)), "walls 16"),
         (HW(2, "screw", "M3×14 button head", (3, 14)), "belt housing to deck"),
         (HW(1, "socket", "M3×25 socket head", (3, 25)), "idler axle"),
         (HW(1, "nut", "M3 nyloc nut"), "idler axle"),

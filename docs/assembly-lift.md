@@ -17,7 +17,6 @@ are as seen from the front.
 | 1 | GT2 20T toothless idler (3 mm bore) |
 | 1 | GT2 6 mm belt, cut to **123 teeth (246 mm)** |
 | 2 | **M3×14** (12-16 also work): housing to deck, from underneath |
-| 1 | **M3×8**: belt pinch screw, from the **left** |
 | 1 | M3×25 + M3 nyloc nut: idler axle |
 | 1 | 6×3 mm magnet |
 | 2 | SS49E Hall sensors |
@@ -25,9 +24,13 @@ are as seen from the front.
 
 Tools: 1.5 / 2 / 2.5 mm hex keys, 5.5 mm wrench or pliers, CA glue, flush cutters.
 
-> **Why these screws?** The earlier BOM said M3×8 for the housing and M3×12
-> for the pinch screw. An M3×8 doesn't get through the 10 mm deck, and an
-> M3×12 pinch screw runs into the magnet. `pytest cad` now checks these.
+> **Why these screws?** The earlier BOM said M3×8 for the housing. An M3×8
+> doesn't get through the 10 mm deck. `pytest cad` now checks this.
+>
+> **No belt screw any more.** The first car pinched the belt with an M3 screw
+> that only gripped each end by about 1.5 mm, and its magnet pocket cut into
+> the belt slot. The car now has a toothed clamp: the belt ends slide in from
+> the left and printed ridges sit in the belt's teeth.
 
 ## 1. Chassis up on blocks
 
@@ -86,20 +89,34 @@ pulley), until the sloped web under the arm sits in the deck slot.
 Slot to the front (the arm runs in it), window to the back, small rib to the
 right. Down over the car into the socket.
 
-## 8. Belt and pinch screw
+## 8. Belt into the clamp (no screw)
 
 ![](../images/assembly/lift/08_belt.png)
 
+![](../images/assembly/lift/08_clamp.png)
+
+The clamp on the end of the car's arm is a slot that is open on the **left**
+side, with small ridges on its front wall. The ridges sit in the gaps between
+the belt's teeth, so the belt is held by its teeth and can't slip.
+
 1. Cut the belt to **123 teeth**. The idler has no tension adjustment, so the
    length sets the tension (about 2 mm of slack, which is fine).
-2. Teeth toward the pulley: feed one end under the pulley and up into the
-   clamp's slot **from below**, until you can see it in the screw hole.
-3. The other end comes round to make a loop standing straight up, and goes into
-   the slot **from above** until it touches the first end.
-4. Screw the **M3×8** into the clamp from the **left** until it pinches both
-   ends. It cuts its own thread; firm, not cranked.
+2. Lift the car about 3 cm by its arm (it slides freely in the tube).
+3. **First end:** teeth to the **front** (toward the pulley), slide it into the
+   clamp **sideways from the left**, in the **lower half**, with the rest of
+   the belt hanging down. Push until the belt's edge touches the closed right
+   side of the slot, and line the end up with the middle of the clamp.
+4. Feed the free end down past the pulley on the car side, under the pulley,
+   and up the front.
+5. Bring it round in a loop over the top and down. **Second end:** teeth to the
+   front, slide it into the **upper half** from the left until it meets the
+   first end.
+6. Lower the car back down. The top of the loop stays floppy until the idler
+   goes in (step 10).
 
-Do this now: the screw is out of reach once the housing is on.
+If a ridge doesn't want to go into a tooth gap, slide the end up or down by
+half a tooth; it drops in. Once the housing is on, its left wall stops the
+ends from walking out sideways.
 
 ## 9. Housing and its two screws
 

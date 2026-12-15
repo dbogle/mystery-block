@@ -147,7 +147,7 @@ def test_lift_sensors_line_up_with_the_magnet():
     (bx, by, bz), (tx, ty, tz) = m.lift_sensor_points()
     assert bz == pytest.approx(ARM_MIN) and tz == pytest.approx(ARM_MAX)
     assert tz - bz == pytest.approx(LIFT_TRAVEL)
-    assert bx - 5.5 < 6.0  # magnet face to sensor face, SS49E range
+    assert bx - MAGNET_FACE_X < 6.0  # magnet face to sensor face, SS49E range
 
 
 def test_hopper_goes_down_over_the_housing_and_sensor_seats():
@@ -253,15 +253,64 @@ def test_housing_screws_reach_the_housing_foot():
     assert tip - (DECK_TOP + 4.0) <= 2.5, "screw sticks far out of the foot"
 
 
-def test_pinch_screw_misses_the_magnet_and_crosses_the_belt():
-    """Pinch screw goes in from the left (-X) face of the clamp."""
+def _belt_end(z0, z1, teeth=True):
+    """A straight belt piece on the strand: backing only, or the full 1.4 mm."""
+    y0 = STRAND_Y + BELT_T / 2 - (BELT_T if teeth else 0.63)
+    return m.box(-BELT_W / 2, BELT_W / 2, y0, STRAND_Y + BELT_T / 2, z0, z1)
+
+
+def test_belt_seat_holds_the_belt_by_its_teeth():
+    """Both belt ends sit in the clamp seat: the backing is free (the seat is
+    a little wider than the belt), the printed ridges reach into the tooth
+    gaps but not through the backing, and each end gets >= 2 ridges."""
+    car, za = m.make_car(), ARM_MIN
+    zb, zt = za - CLAMP_H / 2, za + CLAMP_H / 2
+    assert overlap(car, _belt_end(zb - 3, zt + 3, teeth=False)) < TOL
+    assert 0.5 <= BELT_RIDGE_H < 0.75                    # GT2 tooth depth
+    assert BELT_RIDGE_H + BELT_SEAT_CLEAR < 0.75 + 0.2   # can't jump a ridge
+    for lo, hi in ((zb, za), (za, zt)):                  # ends butt in the middle
+        seat = m.box(-BELT_W / 2, BELT_W / 2, STRAND_Y - BELT_T / 2 - BELT_SEAT_CLEAR / 2 + 0.01,
+                     STRAND_Y + BELT_T / 2 - 0.63, lo, hi)
+        n = (car & seat).volume / (0.5 * BELT_RIDGE_H ** 2 * BELT_W)
+        assert n > 1.9, (lo, hi, n)
+
+
+def test_belt_slides_in_from_the_left():
+    """The seat is open on the -X side: sweep a belt end in from the left
+    (teeth in line with the ridges, i.e. the belt's own tooth gaps are where
+    the ridges are) and it never hits the car."""
+    car, za = m.make_car(), ARM_MIN
+    gaps = car & m.box(-20, 20, STRAND_Y - BELT_T / 2, STRAND_Y + BELT_T / 2, za - 10, za + 10)
+    belt = _belt_end(za - CLAMP_H / 2 - 3, za + CLAMP_H / 2 + 3) - gaps.moved(Pos(0, 0, 0))
+    for dx in (-12.0, -8.0, -4.0, 0.0):
+        b = Pos(dx, 0, 0) * belt
+        # only the ridges may be in the belt's tooth gaps: the belt minus the
+        # ridge volume (as seen at its seated position) slides along X freely
+        assert overlap(car, b - (Pos(dx, 0, 0) * gaps + gaps)) < TOL, dx
+
+
+def test_belt_clamp_fits_the_housing_and_the_wall_keeps_the_belt_in():
+    """The car turns a little in the tube (arm 6 mm in a 7.2 mm slot), so the
+    clamp needs that much clearance to the housing walls. The open side faces
+    the housing's left wall, close enough that the belt can't walk out."""
+    play = (ARM_W + 1.2 - ARM_W) / 2
+    wall_in = HOUSING_HX - 1.6
+    assert -CLAMP_JAW_X0 + play + 0.2 <= wall_in
+    assert MAGNET_FACE_X + play + 0.2 <= wall_in
+    # the arm side has to pass the housing's +-6 mm assembly slot
+    assert -CLAMP_X0 <= 6.0 - 0.5 and CLAMP_X1 <= 6.0 - 0.5
+    # even pushed against the wall, most of the belt stays under the ridges
+    edge = -(wall_in + play)                       # belt's left edge, worst case
+    assert (edge + BELT_W) - CLAMP_JAW_X0 >= 0.7 * BELT_W
+    assert (edge + BELT_W) - CLAMP_X0 >= 0.5 * BELT_W   # and behind the back wall
+
+
+def test_lift_magnet_misses_the_belt():
+    """The old clamp's magnet pocket cut into the belt slot (0.7 mm)."""
     za = ARM_MIN
-    x0 = -5.5
-    x1 = x0 + PINCH_SCREW_L
-    screw = Pos((x0 + x1) / 2, STRAND_Y + 1.6, za) * m.Rot(0, 90, 0) * m.Cylinder(1.5, PINCH_SCREW_L)
-    magnet = Pos(5.5 - MAGNET_H / 2, STRAND_Y - 2.2, za) * m.Rot(0, 90, 0) * m.Cylinder(3.0, MAGNET_H)
-    assert overlap(screw, magnet) < TOL
-    assert x1 >= BELT_W / 2 * 0.6, "screw doesn't reach across most of the belt"
+    magnet = Pos(MAGNET_FACE_X - MAGNET_H / 2, MAGNET_Y, za) * m.Rot(0, 90, 0) * m.Cylinder(MAGNET_D / 2 - 0.1, MAGNET_H)
+    assert overlap(magnet, _belt_end(za - 5, za + 5)) < TOL
+    assert MAGNET_FACE_X - MAGNET_H - (BELT_W / 2 + 0.3) >= 0.3   # wall between them
 
 
 def test_idler_axle_length():
