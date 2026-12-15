@@ -50,7 +50,7 @@ arduino-cli upload  --fqbn arduino:avr:nano:cpu=atmega328old -p /dev/ttyUSB0 fir
 ## Lift
 
 The car idles **down** (loading position): the magnet in its belt clamp sits in
-front of the bottom Hall sensor (A1). A hit (or `f` in the Serial Monitor)
+front of the bottom Hall sensor (A1). A hit (or `f` in the Serial Monitor; `s` prints the live sensor readings)
 drives the motor up until the magnet reaches the top sensor (A2). The capsule
 is now on top of the lid. The car holds there for `LIFT_HOLD_MS` (8 s), then
 drives down until the bottom sensor sees the magnet again, and the next capsule
