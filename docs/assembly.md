@@ -81,10 +81,11 @@ Short version, in this order (the order matters):
    SS49E in the housing's right-wall pockets, legs up (lower = bottom, upper = top).
 3. Car down into the deck hole, arm to the front; tube over it, slot front,
    window back.
-4. Belt cut to **123 teeth**: one end up into the clamp slot from below, the
-   other down from above, ends touching; **M3×8** pinch screw from the
-   **left**. (A longer screw hits the magnet; the screw can't be reached once
-   the housing is on.)
+4. Belt cut to **123 teeth**. Lift the car 3 cm. Teeth to the front, slide
+   one end sideways into the clamp from the **left**, lower half, belt hanging
+   down. Free end down past the pulley, under it, up the front, over the top,
+   and into the clamp's upper half from the left until the ends meet. No
+   screw: ridges in the clamp sit in the belt's teeth. Lower the car.
 5. Housing down over the belt loop and arm, two **M3×14** from under the deck.
 6. Idler into the top of the loop through the housing's open top, **M3×25**
    from the left, nyloc on the right, snug.

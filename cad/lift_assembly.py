@@ -69,7 +69,7 @@ def nyloc_x(x, y, z):
 
 
 def magnet():
-    return Pos(5.5 - MAGNET_H / 2, STRAND_Y - 2.2, ZA) * Rot(0, 90, 0) * Cylinder(3.0, MAGNET_H - 0.2)
+    return Pos(MAGNET_FACE_X - MAGNET_H / 2, MAGNET_Y, ZA) * Rot(0, 90, 0) * Cylinder(3.0, MAGNET_H - 0.2)
 
 
 def ss49e(z):
@@ -134,7 +134,6 @@ def build_steps():
     for x, y in hs:
         s = screw_up(x, y, DECK_BOT, HOUSING_SCREW_L)
         housing_screws = s if housing_screws is None else housing_screws + s
-    pinch = screw_x(-5.5, STRAND_Y + 1.6, ZA, PINCH_SCREW_L, direction=1)
     axle = screw_x(-HOUSING_HX, BELT_Y, AXLE_Z, IDLER_SCREW_L, direction=1)
     nut = nyloc_x(HOUSING_HX + NYLOC_H / 2, BELT_Y, AXLE_Z)
 
@@ -190,15 +189,14 @@ def build_steps():
               "the right. Slide it down over the car into the round socket on the deck."],
              [Piece("tube", m.make_tube(), TUBE, (0, 0, 120))],
              hide=("housing", "sensors")),
-        Step("08_belt", "8. Belt: cut 123 teeth, clamp both ends",
-             ["Cut the belt to 123 teeth (246 mm). Teeth facing the pulley, feed one end",
-              "under the pulley and up into the clamp slot from BELOW until you can see it",
-              "through the screw hole. The other end goes into the slot from ABOVE until it",
-              "touches the first. Screw the M3x8 in from the LEFT side until it pinches both."],
-             [Piece("belt", belt, BELT, (0, 0, 0)),
-              Piece("pinch screw", pinch, NEW, (-25, 0, 0))],
+        Step("08_belt", "8. Belt: cut 123 teeth, slide both ends into the clamp",
+             ["Cut the belt to 123 teeth (246 mm). Lift the car 3 cm. Teeth to the FRONT,",
+              "slide one end into the clamp from the LEFT, lower half, belt hanging down.",
+              "Feed the other end down past the pulley, under it and up the front, then",
+              "over the top and into the clamp's upper half from the LEFT. No screw."],
+             [Piece("belt", belt, BELT, (0, 0, 0))],
              view=(18, -125), hide=("housing", "sensors"), focus=(-45, 25, -60, -15, 25, 160),
-             labels=[((-34, STRAND_Y + 1.6, ZA + 10), "M3x8"),
+             labels=[((-30, STRAND_Y, ZA + 10), "ends slide in from the LEFT"),
                      ((0, BELT_Y - 20, IDLER_Z - 25), "belt loop (stands up)")]),
         Step("09_housing", "9. Housing over the belt and arm, 2 screws",
              ["Lower the housing straight down, foot tab to the FRONT, so the belt loop",
@@ -246,7 +244,7 @@ def scene(steps, k, frac=0.0, highlight=True, hide=(), car_lift=0.0):
             col = p.color
             if i < k or not highlight:
                 col = GREY if p.color == NEW else p.color
-            if p.name in ("car", "pinch screw") and car_lift:
+            if p.name == "car" and car_lift:
                 t = t + np.array([0, 0, car_lift])
             if i == k:
                 t = t + np.array(p.move, float) * frac
@@ -290,9 +288,9 @@ def run_items(steps, lift):
             col = TUBE if p.name == "tube" else (GREY if p.color == NEW else p.color)
             if p.name in ("motor+pulley", "idler"):
                 col = METAL
-            if p.name in ("car", "pinch screw"):
+            if p.name == "car":
                 t = t + np.array([0, 0, lift])
-                col = NEW if p.name == "car" else col
+                col = NEW
             items.append((t, col))
     items.append((_CUT_HOUSING[0], GREY))
     items.append((_CUT_HOUSING[1], DARK))
@@ -340,8 +338,6 @@ def stills(steps, only=None):
                     col = METAL
                 if p.name == "car":
                     shp, col = Pos(0, 0, lift) * shp, NEW
-                if p.name == "pinch screw":
-                    shp = Pos(0, 0, lift) * shp
                 if p.name == "housing":
                     col = GREY
                 cut = shp & keep

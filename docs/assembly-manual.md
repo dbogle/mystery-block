@@ -164,15 +164,15 @@ Straight down into the round hole in the deck, arm to the FRONT (over the pulley
 
 Slot to the FRONT (the arm runs in it), window to the BACK, small rib to the RIGHT. Slide it down over the car into the round socket.
 
-### 19. Belt and pinch screw
+### 19. Belt into the clamp (no screw)
 
-![](../images/assembly/manual/19_belt.png)
+![](../images/assembly/manual/19_belt_clamp.png)
 
-**You need:** 1× M3×8 button head, 1× GT2 belt, 123 teeth (246 mm)
+**You need:** 1× GT2 belt, 123 teeth (246 mm)
 
-Cut the belt to 123 teeth (246 mm). Teeth toward the pulley, feed one end under the pulley and up into the clamp slot from BELOW, until you see it in the screw hole. The other end goes into the slot from ABOVE until it touches the first. Screw the M3×8 in from the LEFT until it pinches both ends (it cuts its own thread).
+Cut the belt to 123 teeth (246 mm). Lift the car about 3 cm by its arm. Teeth to the FRONT, slide one end into the clamp from the LEFT, in the lower half, belt hanging down, until it stops against the far side. Feed the free end down past the pulley on the car side, under the pulley and up the front. Loop it over the top and slide that end into the upper half from the LEFT until it meets the first. Lower the car.
 
-> ⚠️ Do this before the housing: the screw is out of reach once it is on. Longer than M3×8 hits the magnet.
+> ⚠️ The ridges in the clamp sit in the belt's teeth, so it can't slip. Push each end all the way in: the belt edge touches the closed side.
 
 ### 20. Belt housing and its 2 screws
 

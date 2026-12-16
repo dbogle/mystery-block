@@ -233,18 +233,49 @@ def make_car():
                               (-ARM_W / 2, y_cl + 5.5 - ARM_W / 2), (-5.5, y_cl), align=None)
     wing = Pos(0, 0, zl - 1) * extrude(wing, zb - zl + 2)
     arm = arm + (wing & extrude(web, 6.0, both=True))
-    # belt clamp: both belt ends go into the 1.8 mm slot (one from above, one
-    # from below) and are pinched by an M3 screw through the clamp
-    cl = box(-5.5, 5.5, STRAND_Y - 3.5, STRAND_Y + 2.5, za - CLAMP_H / 2, za + CLAMP_H / 2)
-    cl = cl + arm   # one body, so the slot is also cut through the web below
+    # Belt clamp. Both belt ends slide in SIDEWAYS from the left (-X) into a
+    # seat that is open on that side: one end from above, one from below,
+    # teeth toward -Y (the pulley side). The front jaw carries ridges that
+    # sit in the belt's tooth gaps over the whole clamp height, so the belt
+    # is held by its teeth, not by friction. The seat is BELT_SEAT_CLEAR wider
+    # than the belt, so it can't jump the ridges, and the housing's left wall
+    # stops it walking out sideways. No screw.
+    zt = za + CLAMP_H / 2
+    cl = box(CLAMP_X0, CLAMP_X1, CLAMP_FRONT_Y, STRAND_Y + 2.5, zb, zt)
+    # ear on the jaw for the lift magnet (stays in front of the housing's
+    # +-6 mm assembly slot, which only the arm side has to pass)
+    ear = box(CLAMP_X1 - 0.01, MAGNET_FACE_X, CLAMP_FRONT_Y, MAGNET_Y + MAGNET_D / 2 + 0.3, zb, zt)
+    # 45 deg underside so the ear builds out from the clamp without support
+    ear = ear - extrude(Plane.XZ * Polygon((CLAMP_X1, zb), (MAGNET_FACE_X + 1, zb + MAGNET_FACE_X + 1 - CLAMP_X1),
+                                           (MAGNET_FACE_X + 1, zb - 1), (CLAMP_X1, zb - 1), align=None),
+                        20, both=True)
+    # the jaw also reaches further left (in front of the assembly slot too),
+    # so even a belt pushed against the housing wall stays on the ridges
+    jaw = box(CLAMP_JAW_X0, CLAMP_X0 + 0.01, CLAMP_FRONT_Y, STRAND_Y, zb, zt)
+    jaw = jaw - extrude(Plane.XZ * Polygon((CLAMP_X0, zb), (CLAMP_JAW_X0 - 1, zb + CLAMP_X0 - CLAMP_JAW_X0 + 1),
+                                           (CLAMP_JAW_X0 - 1, zb - 1), (CLAMP_X0, zb - 1), align=None),
+                        20, both=True)
+    cl = cl + ear + jaw + arm   # one body, so the seat is also cut through the web below
     chamfer = Plane.YZ * Polygon((CLAMP_WEB_Y, zb), (STRAND_Y - 10, zb + CLAMP_WEB_Y - STRAND_Y + 10),
                                  (STRAND_Y - 10, zb - 20), (CLAMP_WEB_Y, zb - 20), align=None)
     cl = cl - extrude(chamfer, 10, both=True)
-    cl = cl - box(-BELT_W / 2 - 0.3, BELT_W / 2 + 0.3, STRAND_Y - 0.9, STRAND_Y + 0.9,
-                  zl - 1, za + CLAMP_H)
-    cl = cl - Pos(0, STRAND_Y + 1.6, za) * Rot(0, 90, 0) * Cylinder(1.4, 12)  # pinch screw
-    # magnet for the top/bottom lift sensors, in the +X face
-    cl = cl - Pos(5.5 - MAGNET_H / 2 + 0.01, STRAND_Y - 2.2, za) * Rot(0, 90, 0) * Cylinder(MAGNET_D / 2, MAGNET_H)
+    y_tip = STRAND_Y - BELT_T / 2 - BELT_SEAT_CLEAR / 2    # jaw face (belt tooth tips)
+    y_back = STRAND_Y + BELT_T / 2 + BELT_SEAT_CLEAR / 2   # back face (smooth belt back)
+    x_end = BELT_W / 2 + 0.3                               # closed end of the seat
+    cl = cl - box(CLAMP_JAW_X0 - 1, x_end, y_tip, y_back, zl - 1, zt + 1)
+    # lead-in on the back face at the mouth
+    cl = cl - extrude(Plane.XY * Polygon((CLAMP_X0 - 0.01, y_back - 0.01), (CLAMP_X0 - 0.01, y_back + 0.6),
+                                         (CLAMP_X0 + 0.6, y_back - 0.01), align=None).moved(Pos(0, 0, zb - 1)),
+                      CLAMP_H + 2)
+    # ridges: 45 deg underside, flat top (no overhang), one per belt pitch
+    h = BELT_RIDGE_H
+    z0 = zb + 0.15
+    while z0 + h <= zt - 0.1:
+        tri = Plane.YZ * Polygon((y_tip - 0.01, z0), (y_tip + h, z0 + h), (y_tip - 0.01, z0 + h), align=None)
+        cl = cl + Pos(CLAMP_JAW_X0, 0, 0) * extrude(tri, x_end - CLAMP_JAW_X0)
+        z0 += BELT_PITCH
+    # magnet for the top/bottom lift sensors, in the +X face of the ear
+    cl = cl - Pos(MAGNET_FACE_X - MAGNET_H / 2 + 0.01, MAGNET_Y, za) * Rot(0, 90, 0) * Cylinder(MAGNET_D / 2, MAGNET_H)
     return c + cl
 
 
